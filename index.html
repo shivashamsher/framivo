@@ -19,12 +19,14 @@ FRAMIVO SITE EDITING GUIDE
   <meta property="og:description" content="Scroll-stopping content and digital growth for ambitious brands." />
   <meta property="og:type" content="website" />
   <title>Framivo Creative Studio — We Engineer Attention</title>
+  <link rel="icon" type="image/png" href="./Images/favicon.png" />
+  <link rel="apple-touch-icon" href="./Images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root{--paper:#FAFAFC;--white:#fff;--ink:#111114;--muted:#74747F;--purple:#5546FF;--purple2:#6B5CFF;--lav:#EFEDFF;--line:#E9E8EF;--dark:#111114;--dark2:#19191F;--max:1240px;--ease:cubic-bezier(.2,.75,.25,1)}
-    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}body.menu-open{overflow:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}::selection{background:var(--purple);color:#fff}.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}.mono,.eyebrow,.nav-link,.button,.tag,.meta,.section-index{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em}.mono,.meta{font-size:10px}.eyebrow{font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:7px;height:7px;background:var(--purple);transform:rotate(45deg);display:inline-block}.purple{color:var(--purple)}.serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic}.progress{position:fixed;z-index:1001;left:0;top:0;height:3px;width:0;background:var(--purple);transform-origin:left}.section-pad{padding:112px 0}.section-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:50px}.section-index{font-size:10px;color:#9998A4}.section-title{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-.075em;font-weight:900}.section-intro{color:var(--muted);font-size:14px;line-height:1.85;max-width:390px}.section-heading-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:48px}.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.visible{opacity:1;transform:translateY(0)}.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:auto;scroll-padding-top:88px;scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none}body.menu-open{overflow:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}::selection{background:var(--purple);color:#fff}.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}.mono,.eyebrow,.nav-link,.button,.tag,.meta,.section-index{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em}.mono,.meta{font-size:10px}.eyebrow{font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:7px;height:7px;background:var(--purple);transform:rotate(45deg);display:inline-block}.purple{color:var(--purple)}.serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic}.progress{position:fixed;z-index:1001;left:0;top:0;height:3px;width:0;background:var(--purple);transform-origin:left}.section-pad{padding:112px 0}.section-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:50px}.section-index{font-size:10px;color:#9998A4}.section-title{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-.075em;font-weight:900}.section-intro{color:var(--muted);font-size:14px;line-height:1.85;max-width:390px}.section-heading-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:48px}.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.visible{opacity:1;transform:translateY(0)}.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
     /* Header */
     .site-header{height:82px;position:sticky;top:0;z-index:100;background:rgba(250,250,252,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(233,232,239,.8);transition:background .3s,box-shadow .3s}.site-header.scrolled{background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(17,17,20,.045)}.nav{height:100%;width:min(var(--max),calc(100% - 56px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:flex;align-items:center;flex-shrink:0}.brand img{width:166px;max-height:54px;object-fit:contain;object-position:left center}.nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}.nav-links a{font-size:11px;font-weight:700;color:#55545f;transition:color .25s}.nav-links a:hover,.nav-links a.active{color:var(--purple)}.nav-cta{background:var(--purple);color:#fff!important;padding:14px 19px;font:500 10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:18px;transition:transform .3s,background .3s}.nav-cta:hover{background:var(--ink);transform:translateY(-2px)}.menu-toggle{display:none;border:0;background:none;width:42px;height:42px;align-items:center;justify-content:center;flex-direction:column;gap:6px}.menu-toggle span{width:23px;height:1.5px;background:var(--ink);transition:transform .3s}.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}.mobile-menu{display:none}
     /* Hero */
@@ -56,15 +58,19 @@ FRAMIVO SITE EDITING GUIDE
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
     /* FINAL ART DIRECTION — cinematic dark/light balance */
-    .site-header{background:rgba(10,10,13,.94);border-bottom:1px solid rgba(255,255,255,.12);color:#fff}.site-header.scrolled{background:rgba(10,10,13,.97);box-shadow:0 8px 30px rgba(0,0,0,.2)}.brand img{filter:brightness(0) invert(1)}.nav-links a{color:#C5C3CE}.nav-links a:hover,.nav-links a.active{color:#A69EFF}.nav-cta{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff!important}.nav-cta:hover{background:var(--purple);border-color:var(--purple)}.menu-toggle span{background:#fff}.mobile-menu{background:#101014;color:#fff}.mobile-menu .mono{color:#A7A5B2}.mobile-menu a{border-color:rgba(255,255,255,.14);color:#fff}
-    .hero-dark{min-height:740px;background:#09090C;color:#F8F7F4;padding:88px 0 0;display:block}.hero-dark:before{display:none}.hero-dark .hero-grid{min-height:620px;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:25px}.hero-dark .hero-kicker{gap:18px;flex-wrap:wrap;margin-bottom:38px}.hero-dark .eyebrow{color:#D0CED8}.hero-dark .eyebrow:before{background:#6254FF}.hero-kicker-line{height:1px;width:50px;background:#6254FF}.hero-dark h1{font-size:clamp(58px,8vw,112px);line-height:.91;letter-spacing:-.095em;max-width:900px}.hero-dark h1 em{font-family:Manrope,Arial,sans-serif;font-weight:900;font-style:italic;color:#5546FF;letter-spacing:-.09em}.outline-word{font-weight:500;color:transparent;-webkit-text-stroke:1.5px rgba(245,244,250,.8);letter-spacing:-.09em}.hero-period{color:#5546FF;font-size:1.05em}.hero-dark .hero-copy{color:#AAA8B5;max-width:650px;font-size:15px;line-height:2;margin-top:34px}.hero-dark .button-outline{border-color:rgba(255,255,255,.35);color:#fff}.hero-dark .button-outline:hover{border-color:#A69EFF;color:#A69EFF}.hero-dark .hero-note{color:#777580}
+    .site-header{position:fixed;top:0;left:0;right:0;height:88px;z-index:100001;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff;pointer-events:none;mix-blend-mode:difference;transition:transform .35s var(--ease)}.site-header .nav{width:100%;padding-inline:clamp(16px,2vw,32px)}.site-header.header-hidden{transform:translateY(-100%)}.site-header .brand,.site-header .responsive-nav{pointer-events:auto}.site-header.scrolled{background:transparent;box-shadow:none}.brand img{filter:brightness(0) invert(1)}
+    .responsive-nav{display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:6px 4px;color:#fff;cursor:pointer;position:relative;z-index:100002;background:none;border:0}.responsive-nav .text{font-family:'DM Mono',monospace;font-weight:700;font-size:clamp(13px,.85vw,15px);text-transform:uppercase;letter-spacing:.1em}.responsive-nav .lines{position:relative;width:24px;height:9px;display:inline-block}.responsive-nav .lines:before,.responsive-nav .lines:after{content:'';position:absolute;left:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .3s cubic-bezier(.45,0,.25,1),top .3s cubic-bezier(.45,0,.25,1),bottom .3s cubic-bezier(.45,0,.25,1)}.responsive-nav .lines:before{top:0}.responsive-nav .lines:after{bottom:0}body.menu-open .site-header{transform:none!important}body.menu-open .responsive-nav .lines:before{top:50%;transform:translateY(-50%) rotate(45deg)}body.menu-open .responsive-nav .lines:after{bottom:auto;top:50%;transform:translateY(-50%) rotate(-45deg)}
+    #site-overlay{position:fixed;inset:0;background:#000;color:#fff;z-index:99999;display:flex;align-items:center;justify-content:flex-end;padding:96px clamp(24px,5vw,72px) 48px;opacity:0;visibility:hidden;transition:opacity .25s linear,visibility .25s linear}#site-overlay.show-overlay{opacity:1;visibility:visible}#responsive-menu{display:flex;flex-direction:column;align-items:flex-end;width:auto}.overlay-menu{position:relative;list-style:none;margin:0;padding:0 0 28px}.overlay-menu>li{display:block;text-align:right;opacity:0;transform:translate3d(0,60px,0);visibility:hidden;transition:transform .35s cubic-bezier(.39,.575,.565,1),opacity .35s cubic-bezier(.39,.575,.565,1),visibility .35s linear}.overlay-menu>li.active{opacity:1;visibility:visible;transform:translateZ(0)}.overlay-menu>li>a{font-size:clamp(36px,4.2vw,68px);line-height:1.05;font-weight:700;letter-spacing:-.04em;display:block;padding:.18em 0;color:#fff;transition:opacity .2s ease}.overlay-menu>li>a:hover{opacity:.5}.overlay-secondary{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:10px}.overlay-secondary>li{opacity:0;transform:translate3d(0,40px,0);visibility:hidden;transition:transform .35s cubic-bezier(.39,.575,.565,1),opacity .35s cubic-bezier(.39,.575,.565,1),visibility .35s linear}.overlay-secondary>li.active{opacity:1;visibility:visible;transform:translateZ(0)}.overlay-secondary>li>a{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A7A5B2;transition:color .2s ease}.overlay-secondary>li>a:hover{color:#fff}#site-overlay .botleft{position:absolute;bottom:0;left:0;padding:0 0 clamp(24px,3vw,44px) clamp(20px,2.8vw,44px);max-width:420px}#site-overlay .botleft>div{opacity:0;transform:translate3d(0,40px,0);visibility:hidden;transition:transform .35s cubic-bezier(.39,.575,.565,1),opacity .35s cubic-bezier(.39,.575,.565,1),visibility .35s linear}#site-overlay .botleft>div.active{opacity:1;visibility:visible;transform:translateZ(0)}#site-overlay .botleft .menu-kicker{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#A69EFF;margin-bottom:10px;display:block}#site-overlay .botleft p{font-size:13px;line-height:1.7;color:#A3A1AE;margin-bottom:16px}#site-overlay .botleft a{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:4px;transition:border-color .2s,color .2s}#site-overlay .botleft a:hover{color:#A69EFF;border-color:#A69EFF}
+    .hero-dark{min-height:100vh;min-height:100svh;background:#09090C;color:#F8F7F4;padding:104px 0 72px;display:flex;align-items:center}.hero-dark:before{display:none}.hero-dark .hero-grid{width:min(1560px,calc(100% - 48px));min-height:0;grid-template-columns:minmax(0,max-content) minmax(280px,max-content);justify-content:space-between;gap:clamp(64px,8vw,180px);align-items:start}.hero-dark h1{font-size:clamp(42px,min(6vw,12.5vh),116px);line-height:.96;letter-spacing:-.035em;max-width:none}.hero-line{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.hero-dark h1.is-magnetic.is-active .hero-line{overflow:visible}.is-magnetic .magnetic-letter{display:inline-block;white-space:pre;transform-origin:center center;transition:transform .7s cubic-bezier(.18,1.55,.3,1)}.is-magnetic.is-active .magnetic-letter{will-change:transform}.lph-char{display:inline-block;transform:translateY(110%);transition:transform 1.5s cubic-bezier(.16,1,.3,1);will-change:transform}.hero-dark h1.is-revealed .lph-char{transform:translateY(0%)}.hero-dark h1 em{font-family:Manrope,Arial,sans-serif;font-weight:900;font-style:italic;color:#5546FF;letter-spacing:-.03em}.outline-word{font-weight:500;color:transparent;-webkit-text-stroke:1.5px rgba(245,244,250,.8);letter-spacing:-.03em}.hero-period{color:#5546FF;font-size:1.05em}.hero-side{display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(12px,1.4vw,24px)}.hero-side-heading{font-family:'DM Mono',monospace;font-size:clamp(18px,1.9vw,30px);font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:#D0CED8;max-width:28ch;line-height:1.25;margin-bottom:clamp(16px,1.6vw,26px)}.hero-dark .hero-copy{color:#AAA8B5;max-width:60ch;font-size:clamp(12px,.92vw,15px);line-height:1.75;margin:0 0 clamp(34px,3.2vw,52px)}.hero-dark .hero-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:14px}.hero-dark .hero-actions .button{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.hero-dark.is-revealed .hero-actions .button{opacity:1;transform:translateY(0)}.lph-word{display:inline-block;opacity:0;transform:translateY(100%);transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}.hero-dark.is-revealed .lph-word{opacity:1;transform:translateY(0)}.hero-dark .button{width:auto;min-height:0;padding:0;border:0;background:transparent;font-family:'DM Mono',monospace;font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(10px,.76vw,12px);gap:0;white-space:nowrap}.hero-dark .button:hover{transform:none;background:transparent;border-color:transparent}.hero-dark .button .magnetic-inner{pointer-events:none;border-radius:20rem;border:1px solid #fff;padding:clamp(12px,1.05vw,16px) clamp(20px,1.8vw,28px);display:inline-flex;align-items:center;justify-content:center;gap:12px;color:#fff;background:transparent;transition:border-color .3s cubic-bezier(.25,1,.5,1),color .3s cubic-bezier(.25,1,.5,1);will-change:transform}.hero-dark .button:hover .magnetic-inner{background:transparent;color:#fff;border-color:#fff}.hero-dark .button-outline .magnetic-inner,.hero-dark .button-outline:hover .magnetic-inner{border-color:transparent}.hero-dark .button-primary_text{display:inline-flex;align-items:center;gap:10px;transition:transform .3s cubic-bezier(.25,1,.5,1)}
     .hero-orbit-art{min-height:540px;overflow:visible}.hero-orbit-art:before{content:'';position:absolute;width:550px;height:550px;border:1px solid rgba(85,70,255,.23);border-radius:50%;right:-110px;top:50%;transform:translateY(-50%);box-shadow:0 0 0 48px rgba(85,70,255,.035),0 0 0 96px rgba(85,70,255,.025)}.hero-orbit-ring{position:absolute;border:1px solid rgba(107,92,255,.22);border-radius:50%;right:-70px;top:50%;transform:translateY(-50%)}.ring-one{width:460px;height:460px}.ring-two{width:360px;height:360px;right:-20px;border-color:rgba(107,92,255,.15)}.ring-three{width:260px;height:260px;right:30px;border-color:rgba(107,92,255,.12)}.hero-orbit-glow{position:absolute;width:300px;height:300px;right:10px;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(85,70,255,.28),rgba(85,70,255,.04) 58%,transparent 72%);filter:blur(8px)}.hero-orbit-mark{position:absolute;right:22%;top:50%;transform:translateY(-50%) rotate(-10deg);font-size:clamp(90px,12vw,160px);font-weight:900;letter-spacing:-.12em;color:#5546FF;text-shadow:0 12px 50px rgba(85,70,255,.3)}.hero-orbit-mark span{color:#F8F7F4}.hero-art-caption{position:absolute;right:4%;bottom:10%;display:flex;gap:40px;align-items:flex-end;color:#AAA8B5;font:9px 'DM Mono',monospace;letter-spacing:.13em;line-height:1.8}.hero-art-caption span:last-child{color:#fff;text-align:right}.hero-orbit-cross{position:absolute;right:15%;top:12%;font-size:28px;color:#A69EFF;animation:float 5s ease-in-out infinite}.hero-bottomline{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0 26px;border-top:1px solid rgba(255,255,255,.15);color:#777580;font:9px 'DM Mono',monospace;letter-spacing:.12em}.hero-bottomline a{color:#C7C4D0}.hero-bottomline a:hover{color:#A69EFF}
-    .ticker{background:#4F49FF;transform:rotate(-.6deg) scale(1.01);padding:18px 0}.impact{background:#fff;padding:86px 0 100px}.impact-kicker{display:flex;align-items:center;justify-content:center;gap:14px;color:#777580;font:11px 'DM Mono',monospace;letter-spacing:.12em;margin-bottom:24px}.impact-kicker span{width:8px;height:8px;border-radius:50%;background:#7C9CF7}.impact-heading{text-align:center;margin-bottom:50px}.impact-heading h2{font-size:clamp(44px,6.5vw,88px);line-height:1;letter-spacing:-.075em;font-weight:900}.impact-heading h2 em{font-style:normal;color:#2860F2}.impact-heading p{margin:16px auto 0;color:#85838F;font-size:13px;max-width:500px;line-height:1.7}.impact-grid-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;background:transparent;border:0}.impact-card{min-height:300px;border:1px solid #E5E5EB;border-radius:16px;padding:32px 24px 28px;text-align:center;box-shadow:0 8px 26px rgba(20,25,45,.09);background:#fff;transition:transform .35s,box-shadow .35s}.impact-card:hover{background:#fff;transform:translateY(-5px);box-shadow:0 15px 35px rgba(20,25,45,.12)}.impact-card:after{display:none}.impact-top{display:none}.impact-icon{width:80px;height:80px;border-radius:50%;margin:8px auto 25px;background:#EAF0FF;color:#2860F2}.impact-icon svg{width:35px;height:35px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.impact-number{font-size:clamp(42px,4.2vw,60px);color:#2860F2;letter-spacing:-.065em}.impact-card h3{font-size:17px;margin:12px 0;font-weight:800;letter-spacing:-.035em}.impact-card p{font-size:13px;color:#85838F;line-height:1.7}
+    .impact{background:#fff;padding:120px 0;color:#111114}.impact-head{margin-bottom:1.5rem}.impact-head h2{font-size:clamp(34px,3.2vw,52px);line-height:1.15;letter-spacing:-.04em;font-weight:700;color:#111114}.impact-panels{border-top:1px solid #d4d4d8;margin-top:1rem;padding:4rem 0;height:30rem;display:grid;grid-template-columns:46% 18% 18% 18%;transition:grid-template-columns .7s cubic-bezier(.65,0,.35,1)}.impact-panels[data-active="1"]{grid-template-columns:18% 46% 18% 18%}.impact-panels[data-active="2"]{grid-template-columns:18% 18% 46% 18%}.impact-panels[data-active="3"]{grid-template-columns:18% 18% 18% 46%}.impact-panel{display:flex;flex-direction:column;gap:4rem;height:30rem;padding:2rem;border-left:1px solid #d4d4d8;overflow:hidden;cursor:pointer}.impact-panel:first-child{border-left:0}.impact-panel-num{font-size:.95rem;font-weight:400;color:#666}.impact-panel h3{font-size:clamp(20px,1.5vw,26px);font-weight:400;letter-spacing:-.02em;line-height:1.3;color:#111114;margin:0}.impact-panel-desc{width:28rem;max-width:100%;font-size:1.15rem;font-weight:400;line-height:1.55;color:#111114;opacity:0;transform:translateY(12px);transition:opacity .2s ease-out,transform .2s ease-out}.impact-panel.is-active .impact-panel-desc{opacity:1;transform:translateY(0);transition:opacity .45s cubic-bezier(.22,1,.36,1) .25s,transform .45s cubic-bezier(.22,1,.36,1) .25s}@media(max-width:991px){.impact{padding:80px 0}.impact-panels,.impact-panels[data-active]{grid-template-columns:1fr;height:auto;padding:2.5rem 0;gap:3rem}.impact-panel{border-left:0;height:auto;padding:1.5rem 0;gap:1.5rem;overflow:visible}.impact-panel-desc{width:auto;opacity:1;transform:none}}
     .comparison{background:#0B0B0E;color:#F7F6F3;padding:112px 0 100px;overflow:hidden}.comparison-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.14)}.comparison .eyebrow{color:#AAA8B5}.comparison-index{font:9px 'DM Mono',monospace;color:#777580;letter-spacing:.12em}.comparison-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:48px 0 42px}.comparison-heading h2{font-size:clamp(58px,8vw,105px);line-height:.83;letter-spacing:-.09em;font-weight:800}.comparison-heading h2 em{font-family:'Instrument Serif',serif;font-weight:400;color:#B2AAFF}.comparison-heading p{max-width:390px;color:#9A98A5;font-size:13px;line-height:1.9;padding-bottom:5px}.compare-stage{height:clamp(320px,48vw,650px);position:relative;overflow:hidden;background:#19191F;border:1px solid rgba(255,255,255,.16);isolation:isolate;--split:50%;touch-action:pan-y}.compare-video{position:absolute;inset:0;overflow:hidden}.compare-video video{width:100%;height:100%;object-fit:cover;display:block}.compare-raw video{filter:brightness(.72) saturate(.55) contrast(.94)}.compare-final{clip-path:inset(0 0 0 var(--split));z-index:2}.compare-final video{filter:brightness(.92) saturate(1.3) contrast(1.08)}.compare-final:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(34,27,122,.18),transparent 48%,rgba(81,66,255,.18));pointer-events:none}.compare-label{position:absolute;top:22px;z-index:5;background:rgba(8,8,12,.82);padding:12px 15px;color:#fff;font:9px 'DM Mono',monospace;letter-spacing:.12em}.label-raw{left:22px}.label-final{right:22px}.raw-timecode{position:absolute;left:22px;bottom:22px;z-index:2;color:#fff;font:9px 'DM Mono',monospace;letter-spacing:.12em;text-shadow:0 1px 8px #000}.edit-treatment{position:absolute;inset:0;z-index:1;pointer-events:none;color:#fff}.edit-topline{position:absolute;left:4%;right:4%;top:7%;display:flex;justify-content:space-between;font:9px 'DM Mono',monospace;letter-spacing:.16em;text-shadow:0 2px 12px #000}.edit-caption{position:absolute;left:8%;bottom:14%;display:flex;flex-direction:column;gap:6px;text-shadow:0 3px 20px rgba(0,0,0,.5)}.caption-kicker{font:11px 'DM Mono',monospace;letter-spacing:.2em;color:#D6D0FF}.edit-caption strong{font-size:clamp(38px,7vw,92px);line-height:.82;letter-spacing:-.08em;font-weight:900}.edit-caption strong em{font-family:'Instrument Serif',serif;color:#B9B0FF;font-weight:400}.caption-sub{font:9px 'DM Mono',monospace;letter-spacing:.14em;margin-top:12px}.edit-side-note{position:absolute;right:4%;top:48%;writing-mode:vertical-rl;font:8px 'DM Mono',monospace;letter-spacing:.16em;text-shadow:0 2px 8px #000}.edit-bottomline{position:absolute;bottom:5%;left:4%;right:4%;display:flex;align-items:center;gap:10px;font:8px 'DM Mono',monospace;letter-spacing:.1em;text-shadow:0 2px 8px #000}.edit-bottomline i{width:5px;height:5px;background:#A69EFF;border-radius:50%}.edit-corner{position:absolute;width:40px;height:40px;border-color:#A69EFF;border-style:solid;opacity:.9}.corner-tl{left:3%;top:15%;border-width:1px 0 0 1px}.corner-br{right:3%;bottom:15%;border-width:0 1px 1px 0}.motion-spark{position:absolute;right:17%;top:22%;font-size:clamp(35px,5vw,70px);color:#C3BCFF;animation:float 4s ease-in-out infinite;text-shadow:0 0 25px #5147FF}.motion-orbit{position:absolute;width:200px;height:200px;border:1px solid rgba(207,201,255,.7);border-radius:50%;right:12%;top:20%;box-shadow:0 0 0 22px rgba(255,255,255,.07);animation:orbit 22s linear infinite}.compare-divider{position:absolute;z-index:7;top:0;bottom:0;left:var(--split);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 15px rgba(0,0,0,.35)}.compare-handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#5546FF;color:#fff;padding:17px 22px;white-space:nowrap;font:italic 10px 'DM Mono',monospace;letter-spacing:.08em;box-shadow:0 6px 22px rgba(0,0,0,.25)}.compare-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:8;cursor:ew-resize;margin:0}.comparison-foot{display:flex;justify-content:space-between;gap:15px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14);color:#AAA8B5;font:9px 'DM Mono',monospace;letter-spacing:.12em}.comparison-disclaimer{margin-top:15px;color:#66646F;font:8px 'DM Mono',monospace;letter-spacing:.1em;line-height:1.8}
-    .services{background:#F7F7FA}.work{background:#101014}.why{background:#EFEDFF}.process{background:#fff}.footer-prelude{background:#0B0B0E;color:#777580;padding:22px 0 0}.footer-prelude-row{border-top:1px solid rgba(255,255,255,.16);padding:23px 0;display:flex;justify-content:space-between;gap:20px;font:9px 'DM Mono',monospace;letter-spacing:.13em}.footer-scroll{color:#C2BEFF}
-    @media(max-width:900px){.hero-dark .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(250px,.8fr)}.hero-dark h1{font-size:clamp(54px,8vw,82px)}.hero-orbit-art:before{width:430px;height:430px;right:-150px}.ring-one{width:370px;height:370px;right:-100px}.ring-two{width:290px;height:290px;right:-60px}.ring-three{width:210px;height:210px;right:-20px}.hero-orbit-mark{right:10%}.impact-grid-cards{gap:14px}.impact-card{padding-inline:16px}}
-    @media(max-width:760px){.site-header{background:#0A0A0D}.hero-dark{padding:54px 0 0;min-height:unset}.hero-dark .hero-grid{grid-template-columns:1fr;gap:0;min-height:unset}.hero-dark .hero-kicker{margin-bottom:30px;gap:10px}.hero-kicker-line{width:26px}.hero-dark h1{font-size:clamp(52px,12.8vw,82px);line-height:.94}.hero-dark .hero-copy{font-size:13px;margin:25px 0}.hero-orbit-art{min-height:300px;margin-top:10px}.hero-orbit-art:before{width:330px;height:330px;right:50%;transform:translate(50%,-50%)}.ring-one{width:285px;height:285px;right:50%;transform:translate(50%,-50%)}.ring-two{width:220px;height:220px;right:50%;transform:translate(50%,-50%)}.ring-three{width:160px;height:160px;right:50%;transform:translate(50%,-50%)}.hero-orbit-mark{right:50%;transform:translate(50%,-50%) rotate(-10deg);font-size:110px}.hero-art-caption{right:2%;bottom:3%;font-size:8px}.hero-orbit-cross{right:20%;top:3%}.hero-bottomline{font-size:7px;gap:8px;padding:18px 0}.hero-bottomline span:nth-child(2){display:none}.impact{padding:72px 0}.impact-heading{margin-bottom:32px}.impact-heading h2{font-size:clamp(40px,10vw,60px)}.impact-heading p{font-size:12px}.impact-grid-cards{grid-template-columns:1fr 1fr;gap:12px}.impact-card{min-height:240px;padding:22px 12px;border-radius:12px}.impact-icon{width:62px;height:62px;margin:2px auto 20px}.impact-icon svg{width:29px;height:29px}.impact-number{font-size:42px}.impact-card h3{font-size:14px}.impact-card p{font-size:11px}.comparison{padding:76px 0 70px}.comparison-top{align-items:flex-start;gap:12px}.comparison-index{font-size:7px;text-align:right}.comparison-heading{display:block;padding:36px 0 28px}.comparison-heading h2{font-size:clamp(58px,14vw,84px)}.comparison-heading p{margin-top:22px;font-size:12px}.compare-stage{height:420px}.compare-label{top:12px;padding:9px 10px;font-size:7px}.label-raw{left:10px}.label-final{right:10px}.edit-caption{left:7%;bottom:16%}.edit-caption strong{font-size:clamp(40px,10vw,66px)}.edit-topline{font-size:7px;top:5%}.edit-bottomline{font-size:6px;gap:6px;bottom:5%}.motion-orbit{width:120px;height:120px;right:9%;top:25%}.comparison-foot{font-size:7px;gap:7px}.comparison-foot span:nth-child(2){text-align:center}.comparison-disclaimer{font-size:7px}.footer-prelude-row{font-size:7px;gap:10px}.footer-prelude-row span:nth-child(2){display:none}}
-    @media(prefers-reduced-motion:reduce){.hero-orbit-cross,.motion-spark,.motion-orbit{animation:none!important}}
+    .services{background:#F7F7FA}.why{background:#EFEDFF}.process{background:#fff}.footer-prelude{background:#0B0B0E;color:#777580;padding:22px 0 0}.footer-prelude-row{border-top:1px solid rgba(255,255,255,.16);padding:23px 0;display:flex;justify-content:space-between;gap:20px;font:9px 'DM Mono',monospace;letter-spacing:.13em}.footer-scroll{color:#C2BEFF}
+    /* Santalarch-style Works section */
+    .works{background-color:#09090C;color:#F8F7F4;clip-path:inset(0 45%);padding-top:10vh;padding-bottom:clamp(100px,12vw,200px);position:relative;z-index:2;overflow-x:clip}.lines-wrap{height:100%;left:0;position:absolute;top:0;width:100%;z-index:1;pointer-events:none}.lines{height:100vh;mix-blend-mode:difference;pointer-events:none;position:sticky;top:0}.lines__item{background-color:rgba(255,255,255,.16);position:absolute}.lines__item:first-child{height:100%;left:50%;top:0;width:1px}.lines__item:nth-child(2){height:1px;left:0;top:50%;width:100%}.title-wrap{margin-bottom:clamp(48px,6vw,96px);opacity:0;position:relative;z-index:2}.works-title{margin:0 auto;max-width:14ch;text-align:center;font-size:clamp(22px,2.1vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.2}.columns-list-wrap{overflow:visible;position:relative;z-index:2}.columns-list{align-items:flex-start;display:grid;gap:clamp(16px,1.8vw,28px);grid-template-columns:repeat(3,minmax(0,1fr));padding:0 clamp(20px,3vw,48px);position:relative;list-style:none}.columns-list__item{will-change:transform}.works-list{list-style:none;margin:0;padding:0}.works-list__item{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}.works-list__item.is-visible{opacity:1;transform:translateY(0)}.works-list__item:not(:first-child){margin-top:clamp(16px,1.8vw,28px)}.works-list__item.is-hidden-slot{display:none}.works-list__thumb{position:relative;width:100%;overflow:hidden}.works-list__thumb .video-shell{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}.works-button{position:relative;z-index:2;display:flex;justify-content:flex-end;padding:clamp(28px,3vw,48px) clamp(20px,3vw,48px) 0}.works-button button{background:none;border:0;color:#fff;font:500 13px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:0 0 4px;position:relative;cursor:pointer}.works-button__text{padding-bottom:2px;position:relative}.works-button__text:after{background-color:currentColor;bottom:0;content:"";height:1px;left:0;position:absolute;transform-origin:right center;transition:transform .4s cubic-bezier(.16,1,.3,1);width:100%}@media(hover:hover){.works-button button:hover .works-button__text:after{transform:scaleX(0)}}@media(max-width:1023px){.works{padding-top:8vh}.columns-list{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16px}.works-list__item:not(:first-child){margin-top:12px}.works-button{justify-content:center;padding:32px 16px 0}}
+    @media(max-width:900px){.hero-dark .hero-grid{grid-template-columns:minmax(0,1fr) minmax(250px,.85fr);gap:clamp(56px,8vw,110px)}.hero-dark h1{font-size:clamp(34px,6vw,74px)}.impact-grid-cards{gap:14px}.impact-card{padding-inline:16px}}
+    @media(max-width:760px){.hero-side{padding-top:0}.lph-char{transition-duration:.7s}.lph-word{transition-duration:.6s;transform:translateY(24px)}.site-header{background:transparent;height:76px}#site-overlay{align-items:flex-start;padding-top:108px}#site-overlay .botleft{display:none}.hero-dark{padding:92px 0 56px;min-height:100vh;min-height:100svh}.hero-dark .hero-grid{grid-template-columns:1fr;gap:28px;min-height:unset}.hero-dark h1{font-size:clamp(36px,10.5vw,76px);line-height:.96}.hero-dark .hero-copy{font-size:clamp(12px,3.2vw,14px);margin:0 0 32px}.hero-dark .hero-actions{flex-wrap:wrap}.impact{padding:72px 0}.impact-heading{margin-bottom:32px}.impact-heading h2{font-size:clamp(40px,10vw,60px)}.impact-heading p{font-size:12px}.impact-grid-cards{grid-template-columns:1fr 1fr;gap:12px}.impact-card{min-height:240px;padding:22px 12px;border-radius:12px}.impact-icon{width:62px;height:62px;margin:2px auto 20px}.impact-icon svg{width:29px;height:29px}.impact-number{font-size:42px}.impact-card h3{font-size:14px}.impact-card p{font-size:11px}.comparison{padding:76px 0 70px}.comparison-top{align-items:flex-start;gap:12px}.comparison-index{font-size:7px;text-align:right}.comparison-heading{display:block;padding:36px 0 28px}.comparison-heading h2{font-size:clamp(58px,14vw,84px)}.comparison-heading p{margin-top:22px;font-size:12px}.compare-stage{height:420px}.compare-label{top:12px;padding:9px 10px;font-size:7px}.label-raw{left:10px}.label-final{right:10px}.edit-caption{left:7%;bottom:16%}.edit-caption strong{font-size:clamp(40px,10vw,66px)}.edit-topline{font-size:7px;top:5%}.edit-bottomline{font-size:6px;gap:6px;bottom:5%}.motion-orbit{width:120px;height:120px;right:9%;top:25%}.comparison-foot{font-size:7px;gap:7px}.comparison-foot span:nth-child(2){text-align:center}.comparison-disclaimer{font-size:7px}.footer-prelude-row{font-size:7px;gap:10px}.footer-prelude-row span:nth-child(2){display:none}}
+    @media(prefers-reduced-motion:reduce){.hero-orbit-cross,.motion-spark,.motion-orbit{animation:none!important}.lph-char,.lph-word,.hero-dark .hero-actions .button,.is-magnetic .magnetic-letter{opacity:1!important;transform:none!important;transition:none!important;will-change:auto!important}}
 
 
     /* Refined contact CTA — editorial two-column layout, no form */
@@ -177,7 +183,7 @@ FRAMIVO SITE EDITING GUIDE
     .process-step .mono{font-size:10px}
     .contact-destinations a{font-size:16px}
     .contact-intro .contact-copy{font-size:16px;line-height:1.9}
-    .brand img{display:block;width:190px;height:auto;max-height:48px;object-fit:contain}
+    .brand img{display:block;width:clamp(210px,16vw,260px);height:auto;max-height:62px;object-fit:contain}
     @media(max-width:1000px){
       .service-trigger{grid-template-columns:48px minmax(180px,1fr) 42px;gap:14px}
       .service-short{grid-column:2;grid-row:2}
@@ -209,54 +215,79 @@ FRAMIVO SITE EDITING GUIDE
   </style>
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
   <header class="site-header" id="top">
     <div class="nav">
       <!-- BRAND LOGO: replace assets/framivo-wordmark.png with your updated logo file (keep the same filename), or change the src below. -->
       <a class="brand" href="#home" aria-label="Framivo Creative Studio home"><img src="./Images/framivo3-removebg-preview.png"
      alt="Framivo Creative Studio"></a>
-      <nav class="nav-links" aria-label="Main navigation"><a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-      <a class="nav-cta" href="#contact">Let's Talk <span>↗</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <button type="button" class="responsive-nav" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span class="text">Menu</span><span class="lines"></span></button>
     </div>
   </header>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
-    <span class="mono">FRAMIVO / NAVIGATION</span>
-    <a href="#home"><span>01</span>Home<b>↗</b></a><a href="#work"><span>02</span>Work<b>↗</b></a><a href="#services"><span>03</span>Services<b>↗</b></a><a href="#about"><span>04</span>About<b>↗</b></a><a href="#process"><span>05</span>Process<b>↗</b></a><a href="#contact"><span>06</span>Contact<b>↗</b></a>
-    <a class="mobile-cta" href="#contact">LET'S TALK ↗</a>
-  </nav>
+  <div id="site-overlay" aria-hidden="true">
+    <div id="responsive-menu">
+      <ul class="overlay-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <ul class="overlay-secondary">
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="botleft">
+      <div>
+        <span class="menu-kicker">FRAMIVO CREATIVE STUDIO</span>
+        <p>Scroll-stopping short-form video editing, AI production &amp; digital growth.</p>
+        <a href="#contact">Let's Build Something ↗</a>
+      </div>
+    </div>
+  </div>
 
   <main>
     <section class="hero hero-dark" id="home">
       <div class="hero-grid wrap">
-        <div class="hero-copy-wrap reveal">
-          <div class="hero-kicker"><span class="eyebrow">GEN-Z DRIVEN CREATIVE STUDIO</span><span class="hero-kicker-line"></span><span class="availability"><i></i> AVAILABLE FOR NEW PROJECTS</span></div>
-          <h1>We don't just edit.<br />We <em>engineer</em><br /><span class="outline-word">attention</span><b class="hero-period">.</b></h1>
-          <p class="hero-copy">The internet moves fast. Your content should move faster. Framivo turns ideas into thumb-stopping short-form videos and AI-powered visuals built for the way people watch today.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#contact">Let's Build Something <span>↗</span></a><a class="button button-outline" href="#work">Explore Our Work <span>↓</span></a></div>
-          <div class="hero-note">CREATIVE PRODUCTION / DIGITAL GROWTH / INDIA</div>
+        <div class="hero-copy-wrap">
+          <h1><span class="hero-line">We don't just</span><span class="hero-line">edit.</span><span class="hero-line">We <em>engineer</em></span><span class="hero-line"><span class="outline-word">attention</span><b class="hero-period">.</b></span></h1>
         </div>
-        <div class="hero-art hero-orbit-art reveal delay-1" aria-label="Framivo visual identity">
-          <div class="hero-orbit-ring ring-one"></div><div class="hero-orbit-ring ring-two"></div><div class="hero-orbit-ring ring-three"></div><div class="hero-orbit-glow"></div><div class="hero-orbit-mark">FR<span>.</span></div><div class="hero-art-caption"><span>FRM / 001</span><span>MADE TO<br />MOVE PEOPLE</span></div><div class="hero-orbit-cross">✳</div>
+        <div class="hero-side">
+          <h2 class="hero-side-heading">AI-POWERED VIDEO EDITING FOR BRANDS &amp; CREATORS</h2>
+          <p class="hero-copy">Raw footage in, ready-to-post content out. Through Framivo, I blend sharp human pacing with smart AI tools to transform your raw clips into thumb-stopping ads, short-form Reels, and engaging long-form videos built to hold attention.</p>
+          <div class="hero-actions"><a class="button button-primary magnetic" href="#contact"><span class="magnetic-inner"><span class="button-primary_text">GET A FREE CONSULT</span></span></a><a class="button button-outline magnetic" href="#work"><span class="magnetic-inner"><span class="button-primary_text">See Featured Work</span></span></a></div>
         </div>
       </div>
-      <div class="hero-bottomline wrap"><span>FRAMIVO CREATIVE STUDIO © 2026</span><span>INDIA / CREATIVE PARTNER</span><a href="#impact">SCROLL TO EXPLORE ↓</a></div>
     </section>
 
-    <div class="ticker" aria-label="Framivo creative philosophy"><div class="ticker-track">
-      <div class="ticker-group">ENGINEER ATTENTION <b>✳</b> EVERY FRAME MATTERS <b>✳</b> CRAFT RETENTION <b>✳</b> DESIGN RHYTHM <b>✳</b> CREATE IMPACT <b>✳</b></div>
-      <div class="ticker-group" aria-hidden="true">ENGINEER ATTENTION <b>✳</b> EVERY FRAME MATTERS <b>✳</b> CRAFT RETENTION <b>✳</b> DESIGN RHYTHM <b>✳</b> CREATE IMPACT <b>✳</b></div>
-    </div></div>
-
     <section class="impact" id="impact"><div class="wrap">
-      <div class="impact-kicker reveal"><span></span> OUR IMPACT <span></span></div>
-      <div class="impact-heading reveal"><h2>Numbers That <em>Speak.</em></h2><p>Creative output, audience growth and relationships built through work that moves people.</p></div>
-      <div class="impact-grid impact-grid-cards">
-        <article class="impact-card reveal"><div class="impact-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 27v-2.5a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5V27M11.5 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM23 4.4a5 5 0 0 1 0 9.7M29 27v-2.5a5 5 0 0 0-4-4.9"/></svg></div><div class="impact-number counter" data-target="100" data-suffix="+">0</div><h3>Active Creators</h3><p>Trusted by creators and growing brands.</p></article>
-        <article class="impact-card reveal delay-1"><div class="impact-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 16s4.8-9 13.5-9 13.5 9 13.5 9-4.8 9-13.5 9S2.5 16 2.5 16Z"/><circle cx="16" cy="16" r="4.2"/></svg></div><div class="impact-number counter" data-target="500" data-suffix="+">0</div><h3>Videos Edited</h3><p>Across short-form and social platforms.</p></article>
-        <article class="impact-card reveal delay-2"><div class="impact-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 23 9-9 6 5L29 7M20 7h9v9"/></svg></div><div class="impact-number counter" data-target="300" data-suffix="%">0</div><h3>Average Growth</h3><p>Reported growth in the first 3 months.</p></article>
-        <article class="impact-card reveal delay-3"><div class="impact-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="7"/><path d="m11 17-2 12 7-4 7 4-2-12"/></svg></div><div class="impact-number counter" data-target="90" data-suffix="%">0</div><h3>Client Retention</h3><p>Relationships that keep coming back.</p></article>
-      </div></div></section>
+      <div class="impact-head reveal">
+        <h2>Numbers That Speak.</h2>
+      </div>
+      <div class="impact-panels reveal" data-active="0">
+        <article class="impact-panel is-active">
+          <div class="impact-panel-num">01</div>
+          <h3><span class="counter" data-target="100" data-suffix="+">0</span> Active Creators</h3>
+          <p class="impact-panel-desc">Trusted by creators and growing brands — built through work that moves people.</p>
+        </article>
+        <article class="impact-panel">
+          <div class="impact-panel-num">02</div>
+          <h3><span class="counter" data-target="500" data-suffix="+">0</span> Videos Edited</h3>
+          <p class="impact-panel-desc">High-retention edits across short-form and social platforms.</p>
+        </article>
+        <article class="impact-panel">
+          <div class="impact-panel-num">03</div>
+          <h3><span class="counter" data-target="300" data-suffix="%">0</span> Average Growth</h3>
+          <p class="impact-panel-desc">Reported audience growth in the first 3 months of partnering with us.</p>
+        </article>
+        <article class="impact-panel">
+          <div class="impact-panel-num">04</div>
+          <h3><span class="counter" data-target="90" data-suffix="%">0</span> Client Retention</h3>
+          <p class="impact-panel-desc">Creative output and relationships that keep coming back.</p>
+        </article>
+      </div>
+    </div></section>
 
     <section class="about" id="about">
       <div class="wrap about-grid">
@@ -271,66 +302,12 @@ FRAMIVO SITE EDITING GUIDE
       </div>
     </section>
 
-    <section class="comparison" id="comparison">
-      <div class="wrap">
-        <div class="comparison-top reveal"><span class="eyebrow">THE DIFFERENCE IS IN THE DETAILS</span><span class="comparison-index">04 / THE TRANSFORMATION</span></div>
-        <div class="comparison-heading reveal"><h2>A-roll in.<br /><em>Full edit out.</em></h2><p>One continuous talking-head take becomes a fast-paced story: tight cuts, captions, motion graphics, supporting layers and visual rhythm.</p></div>
-
-        <div class="timeline-comparison reveal">
-          <div class="timeline-panel raw-timeline">
-            <div class="timeline-panel-head"><span class="timeline-state"><i></i> RAW / SOURCE</span><span class="timeline-time">00:00 — 00:30</span></div>
-            <div class="timeline-screen raw-screen">
-              <div class="screen-frame"><div class="screen-person"><span></span></div><div class="screen-caption">ONE CONTINUOUS TAKE</div></div>
-              <div class="screen-foot">A-ROLL FOOTAGE <span>NO CUTS · NO GRAPHICS</span></div>
-            </div>
-            <div class="track-stack raw-stack">
-              <div class="track-label">V1 <span>VIDEO</span></div>
-              <div class="track-row"><div class="clip raw-clip">A-ROLL — SINGLE CONTINUOUS CLIP</div></div>
-              <div class="track-label">A1 <span>AUDIO</span></div>
-              <div class="track-row audio-row"><div class="audio-wave"></div></div>
-            </div>
-            <p class="timeline-note">One long clip. One visual layer. The story is still waiting to be shaped.</p>
-          </div>
-
-          <div class="timeline-arrow" aria-hidden="true">→</div>
-
-          <div class="timeline-panel edited-timeline">
-            <div class="timeline-panel-head"><span class="timeline-state"><i></i> FRAMIVO / FINAL CUT</span><span class="timeline-time">00:00 — 00:30</span></div>
-            <div class="timeline-screen edited-screen">
-              <div class="edited-screen-glow"></div>
-              <div class="edited-screen-kicker">FRM / SOCIAL FILM 09:16</div>
-              <div class="edited-screen-title">MAKE EVERY<br /><em>SECOND COUNT.</em></div>
-              <div class="edited-screen-sub">CAPTIONS · CUTS · MOTION · SOUND</div>
-              <div class="edited-screen-sticker">✳</div>
-            </div>
-            <div class="track-stack edit-stack">
-              <div class="track-label">V4 <span>FX</span></div>
-              <div class="track-row fx-row"><div class="clip fx-clip fx-a">✳ MOTION</div><div class="clip fx-clip fx-b">ZOOM</div><div class="clip fx-clip fx-c">GRAPHIC</div><div class="clip fx-clip fx-d">✳</div><div class="clip fx-clip fx-e">CALLOUT</div></div>
-              <div class="track-label">V3 <span>TYPE</span></div>
-              <div class="track-row type-row"><div class="clip type-clip type-a">HOOK / CAPTION</div><div class="clip type-clip type-b">KEYWORD</div><div class="clip type-clip type-c">SUBTITLE</div><div class="clip type-clip type-d">CTA</div></div>
-              <div class="track-label">V2 <span>B-ROLL</span></div>
-              <div class="track-row broll-row"><div class="clip broll-clip broll-a">CUTAWAY</div><div class="clip broll-clip broll-b">DETAIL</div><div class="clip broll-clip broll-c">INSERT</div><div class="clip broll-clip broll-d">CUTAWAY</div><div class="clip broll-clip broll-e">INSERT</div></div>
-              <div class="track-label">V1 <span>A-ROLL</span></div>
-              <div class="track-row aroll-row"><div class="clip aroll-clip">A-ROLL</div><div class="clip aroll-clip">A-ROLL</div><div class="clip aroll-clip">A-ROLL</div><div class="clip aroll-clip">A-ROLL</div><div class="clip aroll-clip">A-ROLL</div><div class="clip aroll-clip">A-ROLL</div></div>
-              <div class="track-label">A2 <span>SFX</span></div>
-              <div class="track-row sfx-row"><div class="clip sfx-clip">WHOOSH</div><div class="clip sfx-clip">HIT</div><div class="clip sfx-clip">TICK</div><div class="clip sfx-clip">RISE</div><div class="clip sfx-clip">HIT</div></div>
-              <div class="track-label">A1 <span>MUSIC</span></div>
-              <div class="track-row audio-row"><div class="audio-wave edited-wave"></div></div>
-            </div>
-            <p class="timeline-note">Multiple video and audio layers. Every cut, caption and sound has a job.</p>
-          </div>
-        </div>
-        <div class="comparison-foot"><span>01 — ONE RAW TAKE</span><span>EDITING IS STORYTELLING</span><span>02 — LAYERED STORY</span></div>
-        <p class="comparison-disclaimer">ILLUSTRATIVE EDITING TIMELINE · SHOWING HOW A SINGLE A-ROLL TAKE CAN BECOME A LAYERED, FAST-PACED SOCIAL VIDEO.</p>
-      </div>
-    </section>
-
     <!-- SERVICES SECTION: five expandable service categories. Edit service copy/tags inside this block. -->
     <section class="services" id="services">
 <div class="wrap">
-<div class="section-heading-row reveal"><div><span class="eyebrow">WHAT WE BRING TO THE TABLE</span><h2 class="section-title">Everything Your Brand<br/>Needs to <span class="purple">Grow Online.</span></h2></div><p class="section-intro">More than an editing studio. We're a creative and growth partner helping brands show up, stand out and build momentum online.</p></div>
+<div class="section-heading-row reveal"><div><h2 class="section-title">Everything Your Brand<br/>Needs to <span class="purple">Grow Online.</span></h2></div><p class="section-intro">More than an editing studio. We're a creative and growth partner helping brands show up, stand out and build momentum online.</p></div>
 <div class="service-list">
-<article class="service-item open reveal"><button aria-expanded="true" class="service-trigger"><span class="service-number">01</span><h3>Short-Form Video Editing</h3><span class="service-short">Make every second count. Content built to stop the scroll and hold attention.</span><span class="service-toggle">+</span></button><div class="service-detail"><div class="service-detail-inner"><p>Platform-native edits that turn raw footage and strong ideas into polished, retention-focused content people want to finish watching.</p><div class="service-tags"><span class="tag">Instagram Reels</span><span class="tag">YouTube Shorts</span><span class="tag">TikTok-style Content</span><span class="tag">Podcast Clips</span><span class="tag">Motion Graphics</span><span class="tag">Captions &amp; Sound Design</span><span class="tag">Retention Editing</span></div></div></div></article>
+<article class="service-item reveal"><button aria-expanded="false" class="service-trigger"><span class="service-number">01</span><h3>Short-Form Video Editing</h3><span class="service-short">Make every second count. Content built to stop the scroll and hold attention.</span><span class="service-toggle">+</span></button><div class="service-detail"><div class="service-detail-inner"><p>Platform-native edits that turn raw footage and strong ideas into polished, retention-focused content people want to finish watching.</p><div class="service-tags"><span class="tag">Instagram Reels</span><span class="tag">YouTube Shorts</span><span class="tag">TikTok-style Content</span><span class="tag">Podcast Clips</span><span class="tag">Motion Graphics</span><span class="tag">Captions &amp; Sound Design</span><span class="tag">Retention Editing</span></div></div></div></article>
 <article class="service-item reveal"><button aria-expanded="false" class="service-trigger"><span class="service-number">02</span><h3>AI Video Production</h3><span class="service-short">Create visuals beyond the ordinary with generative AI and creative direction.</span><span class="service-toggle">+</span></button><div class="service-detail"><div class="service-detail-inner"><p>AI-powered production for brands looking to explore new visual worlds, product storytelling and campaign concepts.</p><div class="service-tags"><span class="tag">AI-Generated Ads</span><span class="tag">AI Product Videos</span><span class="tag">AI Storytelling</span><span class="tag">Cinematic AI Visuals</span><span class="tag">Brand Campaigns</span><span class="tag">Generative Concepts</span></div></div></div></article>
 <article class="service-item reveal"><button aria-expanded="false" class="service-trigger"><span class="service-number">03</span><h3>Social Media Management</h3><span class="service-short">Build a consistent presence with a strategy behind every post.</span><span class="service-toggle">+</span></button><div class="service-detail"><div class="service-detail-inner"><p>From planning to publishing, we help brands show up consistently with content that feels recognisable and relevant.</p><div class="service-tags"><span class="tag">Content Strategy</span><span class="tag">Content Calendars</span><span class="tag">Posting &amp; Scheduling</span><span class="tag">Account Management</span><span class="tag">Audience Engagement</span><span class="tag">Brand Positioning</span></div></div></div></article>
 <article class="service-item reveal"><button aria-expanded="false" class="service-trigger"><span class="service-number">04</span><h3>Performance Marketing &amp; Ads</h3><span class="service-short">Pair strong creative with smarter campaigns and measurable goals.</span><span class="service-toggle">+</span></button><div class="service-detail"><div class="service-detail-inner"><p>Campaign thinking and creative testing designed to help businesses reach the right people and turn attention into action.</p><div class="service-tags"><span class="tag">Meta Ads</span><span class="tag">Instagram Advertising</span><span class="tag">Campaign Strategy</span><span class="tag">Creative Testing</span><span class="tag">Lead Generation</span><span class="tag">Conversion Optimisation</span></div></div></div></article>
@@ -339,232 +316,41 @@ FRAMIVO SITE EDITING GUIDE
 </div>
 </section>
 
-    <section class="work" id="work">
-      <div class="wrap">
-        <div class="section-head reveal"><span class="eyebrow">SELECTED CREATIVE WORK</span><span class="section-index">05 / THE SHOWREEL</span></div>
-        <div class="work-heading reveal">
-          <div><h2>Work That <em>Stops</em><br />the Scroll.</h2><p>Every frame has a purpose. Every edit has an impact.</p></div>
-          <div class="work-meta">FRM / SELECTED CUTS<br />VERTICAL FIRST · 9:16<br />16 PROJECT SLOTS</div>
-        </div>
-        <div class="filters reveal" role="group" aria-label="Filter showreel">
-          <button class="filter-btn active" data-filter="all">All Work</button>
-          <button class="filter-btn" data-filter="reels">Reels &amp; Short-Form</button>
-          <button class="filter-btn" data-filter="ai">AI Video Ads</button>
-          <button class="filter-btn" data-filter="brand">Brand Campaigns</button>
-          <button class="filter-btn" data-filter="social">Social Creatives</button>
-        </div>
-        <div class="portfolio-grid showreel-grid" id="portfolioGrid">
-          <!-- SHOWREEL VIDEO SLOT 01: replace YOUTUBE_ID_01 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-0" data-category="reels">
-            <div class="video-shell" data-video="YOUTUBE_ID_01">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 001</span><span>9:16</span></div>
-                <span class="cover-mark">01</span>
-                <strong class="cover-title">The<br /><em>HOOK.</em></strong>
-                <div class="cover-bottom"><span>SHORT-FORM EDIT</span><span>00:21</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 01">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>The Hook</strong><span>Reels & Short-Form</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 02: replace YOUTUBE_ID_02 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-1" data-category="ai">
-            <div class="video-shell" data-video="YOUTUBE_ID_02">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 002</span><span>9:16</span></div>
-                <span class="cover-mark">02</span>
-                <strong class="cover-title">Made<br /><em>IMAGINED.</em></strong>
-                <div class="cover-bottom"><span>AI VIDEO AD</span><span>00:24</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 02">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Made Imagined</strong><span>AI Video Ads</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 03: replace YOUTUBE_ID_03 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-2" data-category="brand">
-            <div class="video-shell" data-video="YOUTUBE_ID_03">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 003</span><span>9:16</span></div>
-                <span class="cover-mark">03</span>
-                <strong class="cover-title">Brand<br /><em>ENERGY.</em></strong>
-                <div class="cover-bottom"><span>CAMPAIGN CUT</span><span>00:27</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 03">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Brand Energy</strong><span>Brand Campaigns</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 04: replace YOUTUBE_ID_04 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal" data-category="social">
-            <div class="video-shell" data-video="YOUTUBE_ID_04">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 004</span><span>9:16</span></div>
-                <span class="cover-mark">04</span>
-                <strong class="cover-title">Social<br /><em>FIRST.</em></strong>
-                <div class="cover-bottom"><span>SOCIAL CREATIVE</span><span>00:30</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 04">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Social First</strong><span>Social Creatives</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 05: replace YOUTUBE_ID_05 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-0" data-category="reels">
-            <div class="video-shell" data-video="YOUTUBE_ID_05">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 005</span><span>9:16</span></div>
-                <span class="cover-mark">05</span>
-                <strong class="cover-title">Cut<br /><em>TO KEEP.</em></strong>
-                <div class="cover-bottom"><span>RETENTION EDIT</span><span>00:33</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 05">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Cut to Keep</strong><span>Reels & Short-Form</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 06: replace YOUTUBE_ID_06 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-1" data-category="ai">
-            <div class="video-shell" data-video="YOUTUBE_ID_06">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 006</span><span>9:16</span></div>
-                <span class="cover-mark">06</span>
-                <strong class="cover-title">Beyond<br /><em>REAL.</em></strong>
-                <div class="cover-bottom"><span>AI PRODUCT FILM</span><span>00:36</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 06">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Beyond Real</strong><span>AI Video Ads</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 07: replace YOUTUBE_ID_07 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-2" data-category="brand">
-            <div class="video-shell" data-video="YOUTUBE_ID_07">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 007</span><span>9:16</span></div>
-                <span class="cover-mark">07</span>
-                <strong class="cover-title">Brand<br /><em>MOTION.</em></strong>
-                <div class="cover-bottom"><span>BRAND FILM</span><span>00:39</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 07">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Brand Motion</strong><span>Brand Campaigns</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 08: replace YOUTUBE_ID_08 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal" data-category="social">
-            <div class="video-shell" data-video="YOUTUBE_ID_08">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 008</span><span>9:16</span></div>
-                <span class="cover-mark">08</span>
-                <strong class="cover-title">Daily<br /><em>SIGNAL.</em></strong>
-                <div class="cover-bottom"><span>SOCIAL STORY</span><span>00:18</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 08">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Daily Signal</strong><span>Social Creatives</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 09: replace YOUTUBE_ID_09 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-0" data-category="reels">
-            <div class="video-shell" data-video="YOUTUBE_ID_09">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 009</span><span>9:16</span></div>
-                <span class="cover-mark">09</span>
-                <strong class="cover-title">The<br /><em>DETAIL.</em></strong>
-                <div class="cover-bottom"><span>PODCAST CLIP</span><span>00:21</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 09">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>The Detail</strong><span>Reels & Short-Form</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 10: replace YOUTUBE_ID_10 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-1" data-category="ai">
-            <div class="video-shell" data-video="YOUTUBE_ID_10">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 010</span><span>9:16</span></div>
-                <span class="cover-mark">10</span>
-                <strong class="cover-title">Future<br /><em>MADE.</em></strong>
-                <div class="cover-bottom"><span>GENERATIVE FILM</span><span>00:24</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 10">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Future Made</strong><span>AI Video Ads</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 11: replace YOUTUBE_ID_11 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-2" data-category="brand">
-            <div class="video-shell" data-video="YOUTUBE_ID_11">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 011</span><span>9:16</span></div>
-                <span class="cover-mark">11</span>
-                <strong class="cover-title">New<br /><em>STANDARD.</em></strong>
-                <div class="cover-bottom"><span>PRODUCT SPOT</span><span>00:27</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 11">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>New Standard</strong><span>Brand Campaigns</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 12: replace YOUTUBE_ID_12 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal" data-category="social">
-            <div class="video-shell" data-video="YOUTUBE_ID_12">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 012</span><span>9:16</span></div>
-                <span class="cover-mark">12</span>
-                <strong class="cover-title">In<br /><em>THE FEED.</em></strong>
-                <div class="cover-bottom"><span>CAMPAIGN SOCIAL</span><span>00:30</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 12">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>In the Feed</strong><span>Social Creatives</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 13: replace YOUTUBE_ID_13 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-0" data-category="reels">
-            <div class="video-shell" data-video="YOUTUBE_ID_13">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 013</span><span>9:16</span></div>
-                <span class="cover-mark">13</span>
-                <strong class="cover-title">The<br /><em>MOMENTUM.</em></strong>
-                <div class="cover-bottom"><span>CREATOR CUT</span><span>00:33</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 13">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>The Momentum</strong><span>Reels & Short-Form</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 14: replace YOUTUBE_ID_14 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-1" data-category="ai">
-            <div class="video-shell" data-video="YOUTUBE_ID_14">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 014</span><span>9:16</span></div>
-                <span class="cover-mark">14</span>
-                <strong class="cover-title">Dream<br /><em>STATE.</em></strong>
-                <div class="cover-bottom"><span>AI VISUAL</span><span>00:36</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 14">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Dream State</strong><span>AI Video Ads</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 15: replace YOUTUBE_ID_15 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal delay-2" data-category="brand">
-            <div class="video-shell" data-video="YOUTUBE_ID_15">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 015</span><span>9:16</span></div>
-                <span class="cover-mark">15</span>
-                <strong class="cover-title">Brand<br /><em>CULTURE.</em></strong>
-                <div class="cover-bottom"><span>LAUNCH FILM</span><span>00:39</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 15">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Brand Culture</strong><span>Brand Campaigns</span></div>
-          </article>
-          <!-- SHOWREEL VIDEO SLOT 16: replace YOUTUBE_ID_16 with this project's YouTube video ID. Optional: replace the cover title and category below. -->
-          <article class="portfolio-card reveal" data-category="social">
-            <div class="video-shell" data-video="YOUTUBE_ID_16">
-              <div class="video-cover">
-                <div class="cover-top"><span>FRM / 016</span><span>9:16</span></div>
-                <span class="cover-mark">16</span>
-                <strong class="cover-title">Made<br /><em>TO MOVE.</em></strong>
-                <div class="cover-bottom"><span>SOCIAL AD</span><span>00:18</span></div>
-              </div>
-              <button class="play-video" aria-label="Play showreel video 16">▶</button>
-            </div>
-            <div class="portfolio-caption"><strong>Made to Move</strong><span>Social Creatives</span></div>
-          </article>
-        </div>
-        <!--p class="portfolio-note">SHOWREEL SETUP — SEARCH FOR “SHOWREEL VIDEO SLOT” IN THIS HTML TO ADD OR REPLACE THE 16 YOUTUBE VIDEO IDS. USE THE SAME FORMAT FOR EACH SLOT.</p-->
+    <section id="work" class="works">
+      <div class="title-wrap"><h2 class="works-title">Our Featured Projects</h2></div>
+      <div class="columns-list-wrap">
+        <ul class="columns-list">
+          <li class="columns-list__item">
+            <ul class="works-list">
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:4 / 5;"><div class="video-shell" data-video="YOUTUBE_ID_01"><div class="video-cover"><div class="cover-top"><span>FRM / 001</span><span>4:5</span></div><span class="cover-mark">01</span><strong class="cover-title">The<br /><em>HOOK.</em></strong><div class="cover-bottom"><span>SHORT-FORM EDIT</span><span>00:21</span></div></div><button class="play-video" aria-label="Play showreel video 01">▶</button></div></div></li>
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:16 / 9;"><div class="video-shell" data-video="YOUTUBE_ID_04"><div class="video-cover"><div class="cover-top"><span>FRM / 004</span><span>16:9</span></div><span class="cover-mark">04</span><strong class="cover-title">Social<br /><em>FIRST.</em></strong><div class="cover-bottom"><span>SOCIAL CREATIVE</span><span>00:30</span></div></div><button class="play-video" aria-label="Play showreel video 04">▶</button></div></div></li>
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:3 / 2;"><div class="video-shell" data-video="YOUTUBE_ID_08"><div class="video-cover"><div class="cover-top"><span>FRM / 008</span><span>3:2</span></div><span class="cover-mark">08</span><strong class="cover-title">Daily<br /><em>SIGNAL.</em></strong><div class="cover-bottom"><span>SOCIAL STORY</span><span>00:18</span></div></div><button class="play-video" aria-label="Play showreel video 08">▶</button></div></div></li>
+              <li class="works-list__item is-hidden-slot"><div class="works-list__thumb" style="aspect-ratio:4 / 5;"><div class="video-shell" data-video="YOUTUBE_ID_10"><div class="video-cover"><div class="cover-top"><span>FRM / 010</span><span>4:5</span></div><span class="cover-mark">10</span><strong class="cover-title">Future<br /><em>MADE.</em></strong><div class="cover-bottom"><span>GENERATIVE FILM</span><span>00:24</span></div></div><button class="play-video" aria-label="Play showreel video 10">▶</button></div></div></li>
+              <li class="works-list__item is-hidden-slot"><div class="works-list__thumb" style="aspect-ratio:9 / 16;"><div class="video-shell" data-video="YOUTUBE_ID_12"><div class="video-cover"><div class="cover-top"><span>FRM / 012</span><span>9:16</span></div><span class="cover-mark">12</span><strong class="cover-title">In<br /><em>THE FEED.</em></strong><div class="cover-bottom"><span>CAMPAIGN SOCIAL</span><span>00:30</span></div></div><button class="play-video" aria-label="Play showreel video 12">▶</button></div></div></li>
+            </ul>
+          </li>
+          <li class="columns-list__item">
+            <ul class="works-list">
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:9 / 16;"><div class="video-shell" data-video="YOUTUBE_ID_02"><div class="video-cover"><div class="cover-top"><span>FRM / 002</span><span>9:16</span></div><span class="cover-mark">02</span><strong class="cover-title">Made<br /><em>IMAGINED.</em></strong><div class="cover-bottom"><span>AI VIDEO AD</span><span>00:24</span></div></div><button class="play-video" aria-label="Play showreel video 02">▶</button></div></div></li>
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:4 / 5;"><div class="video-shell" data-video="YOUTUBE_ID_06"><div class="video-cover"><div class="cover-top"><span>FRM / 006</span><span>4:5</span></div><span class="cover-mark">06</span><strong class="cover-title">Beyond<br /><em>REAL.</em></strong><div class="cover-bottom"><span>AI PRODUCT FILM</span><span>00:36</span></div></div><button class="play-video" aria-label="Play showreel video 06">▶</button></div></div></li>
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:4 / 5;"><div class="video-shell" data-video="YOUTUBE_ID_11"><div class="video-cover"><div class="cover-top"><span>FRM / 011</span><span>4:5</span></div><span class="cover-mark">11</span><strong class="cover-title">New<br /><em>STANDARD.</em></strong><div class="cover-bottom"><span>PRODUCT SPOT</span><span>00:27</span></div></div><button class="play-video" aria-label="Play showreel video 11">▶</button></div></div></li>
+              <li class="works-list__item is-hidden-slot"><div class="works-list__thumb" style="aspect-ratio:16 / 10;"><div class="video-shell" data-video="YOUTUBE_ID_14"><div class="video-cover"><div class="cover-top"><span>FRM / 014</span><span>16:10</span></div><span class="cover-mark">14</span><strong class="cover-title">Dream<br /><em>STATE.</em></strong><div class="cover-bottom"><span>AI VISUAL</span><span>00:36</span></div></div><button class="play-video" aria-label="Play showreel video 14">▶</button></div></div></li>
+              <li class="works-list__item is-hidden-slot"><div class="works-list__thumb" style="aspect-ratio:4 / 5;"><div class="video-shell" data-video="YOUTUBE_ID_16"><div class="video-cover"><div class="cover-top"><span>FRM / 016</span><span>4:5</span></div><span class="cover-mark">16</span><strong class="cover-title">Made<br /><em>TO MOVE.</em></strong><div class="cover-bottom"><span>SOCIAL AD</span><span>00:18</span></div></div><button class="play-video" aria-label="Play showreel video 16">▶</button></div></div></li>
+            </ul>
+          </li>
+          <li class="columns-list__item">
+            <ul class="works-list">
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:4 / 5;"><div class="video-shell" data-video="YOUTUBE_ID_03"><div class="video-cover"><div class="cover-top"><span>FRM / 003</span><span>4:5</span></div><span class="cover-mark">03</span><strong class="cover-title">Brand<br /><em>ENERGY.</em></strong><div class="cover-bottom"><span>CAMPAIGN CUT</span><span>00:27</span></div></div><button class="play-video" aria-label="Play showreel video 03">▶</button></div></div></li>
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:16 / 9;"><div class="video-shell" data-video="YOUTUBE_ID_05"><div class="video-cover"><div class="cover-top"><span>FRM / 005</span><span>16:9</span></div><span class="cover-mark">05</span><strong class="cover-title">Cut<br /><em>TO KEEP.</em></strong><div class="cover-bottom"><span>RETENTION EDIT</span><span>00:33</span></div></div><button class="play-video" aria-label="Play showreel video 05">▶</button></div></div></li>
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:16 / 9;"><div class="video-shell" data-video="YOUTUBE_ID_07"><div class="video-cover"><div class="cover-top"><span>FRM / 007</span><span>16:9</span></div><span class="cover-mark">07</span><strong class="cover-title">Brand<br /><em>MOTION.</em></strong><div class="cover-bottom"><span>BRAND FILM</span><span>00:39</span></div></div><button class="play-video" aria-label="Play showreel video 07">▶</button></div></div></li>
+              <li class="works-list__item"><div class="works-list__thumb" style="aspect-ratio:9 / 16;"><div class="video-shell" data-video="YOUTUBE_ID_09"><div class="video-cover"><div class="cover-top"><span>FRM / 009</span><span>9:16</span></div><span class="cover-mark">09</span><strong class="cover-title">The<br /><em>DETAIL.</em></strong><div class="cover-bottom"><span>PODCAST CLIP</span><span>00:21</span></div></div><button class="play-video" aria-label="Play showreel video 09">▶</button></div></div></li>
+              <li class="works-list__item is-hidden-slot"><div class="works-list__thumb" style="aspect-ratio:4 / 5;"><div class="video-shell" data-video="YOUTUBE_ID_13"><div class="video-cover"><div class="cover-top"><span>FRM / 013</span><span>4:5</span></div><span class="cover-mark">13</span><strong class="cover-title">The<br /><em>MOMENTUM.</em></strong><div class="cover-bottom"><span>CREATOR CUT</span><span>00:33</span></div></div><button class="play-video" aria-label="Play showreel video 13">▶</button></div></div></li>
+              <li class="works-list__item is-hidden-slot"><div class="works-list__thumb" style="aspect-ratio:16 / 10;"><div class="video-shell" data-video="YOUTUBE_ID_15"><div class="video-cover"><div class="cover-top"><span>FRM / 015</span><span>16:10</span></div><span class="cover-mark">15</span><strong class="cover-title">Brand<br /><em>CULTURE.</em></strong><div class="cover-bottom"><span>LAUNCH FILM</span><span>00:39</span></div></div><button class="play-video" aria-label="Play showreel video 15">▶</button></div></div></li>
+            </ul>
+          </li>
+        </ul>
       </div>
+      <div class="works-button"><button type="button" id="worksShowMore"><span class="works-button__text">Show more</span></button></div>
     </section>
 
     <section class="why" id="why">
@@ -630,28 +416,471 @@ FRAMIVO SITE EDITING GUIDE
 -->
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const menuToggle = document.getElementById('menuToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    function closeMenu(){menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open navigation');mobileMenu.classList.remove('open');mobileMenu.setAttribute('aria-hidden','true');document.body.classList.remove('menu-open')}
-    menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');mobileMenu.classList.toggle('open',open);mobileMenu.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});
-    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-    window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+    const heroSection = document.querySelector('.hero-dark');
+    const heroHeadline = heroSection ? heroSection.querySelector('h1') : null;
+    if (heroSection && heroHeadline && !reduceMotion) {
+      const isMobileHero = window.innerWidth <= 768;
+      const charBase = isMobileHero ? 0.1 : 0.15;
+      const charStagger = isMobileHero ? 0.02 : 0.04;
+      const charDur = isMobileHero ? 0.7 : 1.2;
 
-    const header=document.querySelector('.site-header');const progress=document.getElementById('progress');
-    function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';header.classList.toggle('scrolled',scrollY>12)}
+      heroHeadline.querySelectorAll('.hero-line').forEach((line) => {
+        let charIndex = 0;
+        function splitTextNodes(node) {
+          if (node.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            for (const ch of node.nodeValue) {
+              const span = document.createElement('span');
+              span.className = 'lph-char';
+              span.style.transitionDuration = charDur + 's';
+              span.style.transitionDelay = (charBase + charIndex * charStagger).toFixed(2) + 's';
+              const mag = document.createElement('span');
+              mag.className = 'magnetic-letter';
+              mag.textContent = ch === ' ' ? '\u00A0' : ch;
+              span.appendChild(mag);
+              charIndex++;
+              frag.appendChild(span);
+            }
+            node.parentNode.replaceChild(frag, node);
+          } else if (node.nodeType === 1) {
+            Array.from(node.childNodes).forEach(splitTextNodes);
+          }
+        }
+        splitTextNodes(line);
+      });
+
+      function splitWords(el, startDelay, wordStagger, wordDur) {
+        if (!el) return startDelay;
+        const words = (el.textContent || '').trim().split(/\s+/);
+        el.textContent = '';
+        words.forEach((word, i) => {
+          const span = document.createElement('span');
+          span.className = 'lph-word';
+          span.style.transitionDuration = wordDur + 's';
+          span.style.transitionDelay = (startDelay + i * wordStagger).toFixed(2) + 's';
+          for (const ch of word) {
+            const mag = document.createElement('span');
+            mag.className = 'magnetic-letter';
+            mag.textContent = ch;
+            span.appendChild(mag);
+          }
+          el.appendChild(span);
+          if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+        });
+        return startDelay + Math.max(0, words.length - 1) * wordStagger + wordDur;
+      }
+
+      const stage2Start = isMobileHero ? 0.9 : 1.65;
+      const stage2End = splitWords(heroSection.querySelector('.hero-side-heading'), stage2Start, isMobileHero ? 0.04 : 0.06, isMobileHero ? 0.6 : 0.9);
+      const stage3Start = stage2End - (isMobileHero ? 0.15 : 0.2);
+      const stage3End = splitWords(heroSection.querySelector('.hero-copy'), stage3Start, isMobileHero ? 0.01 : 0.015, isMobileHero ? 0.45 : 0.55);
+      const buttonsStart = stage3End - (isMobileHero ? 0.15 : 0.25);
+      const buttonGap = isMobileHero ? 0.25 : 0.35;
+      heroSection.querySelectorAll('.hero-actions .button').forEach((btn, i) => {
+        btn.style.transitionDelay = (buttonsStart + i * buttonGap).toFixed(2) + 's';
+      });
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        heroHeadline.classList.add('is-revealed');
+        heroSection.classList.add('is-revealed');
+      }));
+    } else if (heroSection && heroHeadline) {
+      heroHeadline.classList.add('is-revealed');
+      heroSection.classList.add('is-revealed');
+    }
+
+    // Magnetic spring physics for hero buttons (Patrick Tischendorf style)
+    (() => {
+      const desktop = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 992px)');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const radius = 18;
+      const strength = 22;
+      const pullSpeed = 4;
+      const spring = 180;
+      const damping = 6;
+      const clamp = (min, max, val) => Math.min(max, Math.max(min, val));
+
+      const magnets = [...document.querySelectorAll('.magnetic')].map((el) => {
+        const inner = el.querySelector('.magnetic-inner');
+        const target = inner || el;
+        return { el, target, wrapped: !!inner, x: 0, y: 0, vx: 0, vy: 0, releasing: false, locked: false };
+      });
+      if (!magnets.length) return;
+
+      let mouseX = -9999, mouseY = -9999, lastTime = 0, raf = 0;
+
+      function tick(time) {
+        raf = 0;
+        const dt = Math.min((time - (lastTime || time)) / 1000, 0.032);
+        lastTime = time;
+        const enabled = desktop.matches && !reduced.matches;
+        let moving = false;
+
+        magnets.forEach((m) => {
+          let targetX = 0, targetY = 0, attracted = false;
+          if (enabled && !m.locked) {
+            const rect = m.el.getBoundingClientRect();
+            const offsetX = m.wrapped ? 0 : m.x;
+            const offsetY = m.wrapped ? 0 : m.y;
+            const left = rect.left - offsetX;
+            const right = rect.right - offsetX;
+            const top = rect.top - offsetY;
+            const bottom = rect.bottom - offsetY;
+            const edgeX = Math.max(left - mouseX, 0, mouseX - right);
+            const edgeY = Math.max(top - mouseY, 0, mouseY - bottom);
+            const distance = Math.hypot(edgeX, edgeY);
+
+            if (distance < radius) {
+              attracted = true;
+              const dx = mouseX - (left + right) / 2;
+              const dy = mouseY - (top + bottom) / 2;
+              const t = 1 - distance / radius;
+              const influence = t * t * (3 - 2 * t);
+              targetX = clamp(-strength, strength, (dx / Math.max(1, (right - left) / 2)) * strength * influence);
+              targetY = clamp(-strength, strength, (dy / Math.max(1, (bottom - top) / 2)) * strength * influence);
+            }
+          }
+
+          if (attracted) {
+            m.releasing = false;
+            const blend = 1 - Math.exp(-pullSpeed * dt);
+            m.x += (targetX - m.x) * blend;
+            m.y += (targetY - m.y) * blend;
+            m.vx = 0;
+            m.vy = 0;
+          } else {
+            if (!m.releasing) {
+              m.releasing = true;
+              m.vx = -m.x * 1.8;
+              m.vy = -m.y * 1.8;
+            }
+            m.vx += (-spring * m.x - damping * m.vx) * dt;
+            m.vy += (-spring * m.y - damping * m.vy) * dt;
+            m.x += m.vx * dt;
+            m.y += m.vy * dt;
+          }
+
+          if (Math.abs(m.x) > 0.03 || Math.abs(m.y) > 0.03 || Math.abs(m.vx) > 0.03 || Math.abs(m.vy) > 0.03 || attracted) {
+            moving = true;
+          } else {
+            m.x = m.y = m.vx = m.vy = 0;
+          }
+
+          m.target.style.transform = `translate3d(${m.x.toFixed(2)}px, ${m.y.toFixed(2)}px, 0)`;
+        });
+
+        if (moving) raf = requestAnimationFrame(tick);
+        else lastTime = 0;
+      }
+
+      function requestUpdate() {
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        requestUpdate();
+      }, { passive: true });
+
+      magnets.forEach((m) => {
+        m.el.addEventListener('pointerdown', () => { m.locked = true; requestUpdate(); });
+        m.el.addEventListener('pointerleave', () => { m.locked = false; requestUpdate(); });
+      });
+
+      window.addEventListener('pointerup', requestUpdate);
+      window.addEventListener('blur', () => {
+        mouseX = mouseY = -9999;
+        magnets.forEach((m) => (m.locked = false));
+        requestUpdate();
+      });
+      desktop.addEventListener('change', requestUpdate);
+      reduced.addEventListener('change', requestUpdate);
+    })();
+
+    // Magnetic letter hover animation (Patrick Tischendorf style) for all hero text
+    (() => {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!finePointer.matches || reduced.matches) return;
+
+      function initMagneticText(el, settings) {
+        if (!el || el.dataset.magneticInit) return;
+        el.dataset.magneticInit = 'true';
+        el.classList.add('is-magnetic');
+        const letters = [...el.querySelectorAll('.magnetic-letter')];
+        if (!letters.length) return;
+
+        let centers = [], pointer = null, frame = 0, active = false, cleanupTimer = null;
+        const radiusSquared = settings.radius * settings.radius;
+
+        function measure() {
+          centers = letters.map((letter) => {
+            const rect = letter.getBoundingClientRect();
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+          });
+        }
+
+        function render() {
+          frame = 0;
+          if (!pointer) return;
+          const px = pointer.x, py = pointer.y;
+          for (let i = 0; i < letters.length; i++) {
+            const letter = letters[i], center = centers[i];
+            if (!center) continue;
+            const dx = px - center.x, dy = py - center.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 >= radiusSquared) {
+              if (letter._magneticActive) {
+                letter.style.transform = '';
+                letter._magneticActive = false;
+              }
+              continue;
+            }
+            const distance = Math.sqrt(d2);
+            const force = Math.pow(1 - distance / settings.radius, settings.falloff);
+            const x = dx * force * settings.moveX;
+            const y = dy * force * settings.moveY;
+            const scaleX = 1 + force * settings.stretch;
+            const scaleY = 1 - force * settings.squash;
+            const rotation = dx * force * settings.rotation;
+            letter.style.transform = `translate3d(${x}px,${y}px,0) rotate(${rotation}deg) scale(${scaleX},${scaleY})`;
+            letter._magneticActive = true;
+          }
+        }
+
+        function reset() {
+          pointer = null;
+          if (frame) { cancelAnimationFrame(frame); frame = 0; }
+          letters.forEach((letter) => {
+            if (letter._magneticActive) {
+              letter.style.transform = '';
+              letter._magneticActive = false;
+            }
+          });
+        }
+
+        el.addEventListener('pointerenter', () => {
+          clearTimeout(cleanupTimer);
+          if (!active) { measure(); active = true; }
+          el.classList.add('is-active');
+        });
+        el.addEventListener('pointermove', (e) => {
+          pointer = { x: e.clientX, y: e.clientY };
+          if (!frame) frame = requestAnimationFrame(render);
+        }, { passive: true });
+        el.addEventListener('pointerleave', () => {
+          reset();
+          active = false;
+          cleanupTimer = setTimeout(() => el.classList.remove('is-active'), 750);
+        });
+        window.addEventListener('resize', () => { reset(); active = false; el.classList.remove('is-active'); }, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) { reset(); active = false; clearTimeout(cleanupTimer); el.classList.remove('is-active'); }
+        });
+      }
+
+      initMagneticText(document.querySelector('.hero-dark h1'), { radius: 190, moveX: 0.55, moveY: 0.75, stretch: 0.42, squash: 0.3, rotation: 0.12, falloff: 1.5 });
+      initMagneticText(document.querySelector('.hero-side-heading'), { radius: 120, moveX: 0.4, moveY: 0.55, stretch: 0.32, squash: 0.22, rotation: 0.1, falloff: 1.5 });
+      initMagneticText(document.querySelector('.hero-dark .hero-copy'), { radius: 100, moveX: 0.35, moveY: 0.45, stretch: 0.25, squash: 0.18, rotation: 0.08, falloff: 1.5 });
+    })();
+
+    const header=document.querySelector('.site-header');
+    let lastScrollY=scrollY;
+    function onScroll(){
+      const y=scrollY;
+      if(document.body.classList.contains('menu-open')){header.classList.remove('header-hidden');return}
+      if(y<=12){header.classList.remove('header-hidden')}
+      else if(y>lastScrollY+4){header.classList.add('header-hidden')}
+      else if(y<lastScrollY-4){header.classList.remove('header-hidden')}
+      lastScrollY=y;
+    }
     window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+    // Wibe-style full-screen menu toggle & staggered item reveal
+    (() => {
+      const toggle = document.getElementById('menuToggle');
+      const overlay = document.getElementById('site-overlay');
+      if (!toggle || !overlay) return;
+      const textEl = toggle.querySelector('.text');
+      const primaryItems = [...overlay.querySelectorAll('.overlay-menu > li')];
+      const secondaryItems = [...overlay.querySelectorAll('.overlay-secondary > li')];
+      const botItems = [...overlay.querySelectorAll('.botleft > div')];
+      let timers = [];
+
+      function clearTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+      }
+
+      function openMenu() {
+        clearTimers();
+        if (window.__lenis) window.__lenis.stop();
+        document.body.classList.add('menu-open');
+        overlay.classList.add('show-overlay');
+        overlay.setAttribute('aria-hidden', 'false');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close menu');
+        if (textEl) textEl.textContent = 'Close';
+        primaryItems.forEach((el, i) => timers.push(setTimeout(() => el.classList.add('active'), 60 + i * 55)));
+        secondaryItems.forEach((el, i) => timers.push(setTimeout(() => el.classList.add('active'), 240 + i * 55)));
+        botItems.forEach((el, i) => timers.push(setTimeout(() => el.classList.add('active'), 360 + i * 80)));
+      }
+
+      function closeMenu() {
+        clearTimers();
+        if (window.__lenis) window.__lenis.start();
+        [...primaryItems, ...secondaryItems, ...botItems].forEach((el) => el.classList.remove('active'));
+        overlay.classList.remove('show-overlay');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        if (textEl) textEl.textContent = 'Menu';
+      }
+
+      toggle.addEventListener('click', () => {
+        if (document.body.classList.contains('menu-open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('menu-open')) closeMenu();
+      });
+    })();
 
     const revealObserver=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
     document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 
     const counters=document.querySelectorAll('.counter');const countObserver=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,target=Number(el.dataset.target),suffix=el.dataset.suffix||'';const duration=1500,start=performance.now();function frame(now){const t=Math.min((now-start)/duration,1),ease=1-Math.pow(1-t,4);el.textContent=Math.round(target*ease).toLocaleString('en-IN')+suffix;if(t<1)requestAnimationFrame(frame)}if(reduceMotion){el.textContent=target+suffix}else requestAnimationFrame(frame);observer.unobserve(el)})},{threshold:.45});counters.forEach(el=>countObserver.observe(el));
 
-    // Expandable service rows.
-    document.querySelectorAll('.service-trigger').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.service-item'),wasOpen=item.classList.contains('open');document.querySelectorAll('.service-item').forEach(row=>{row.classList.remove('open');row.querySelector('.service-trigger').setAttribute('aria-expanded','false')});if(!wasOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true')}}));
+    // Expandable impact panels (Patrick Tischendorf style)
+    (() => {
+      const grid = document.querySelector('.impact-panels');
+      if (!grid) return;
+      const panels = [...grid.querySelectorAll('.impact-panel')];
+      function activate(index) {
+        grid.setAttribute('data-active', String(index));
+        panels.forEach((p, i) => p.classList.toggle('is-active', i === index));
+      }
+      panels.forEach((panel, index) => {
+        panel.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse') activate(index);
+        });
+        panel.addEventListener('click', () => activate(index));
+      });
+    })();
 
-    // Portfolio filtering.
-    const filterButtons=document.querySelectorAll('.filter-btn');const portfolioCards=document.querySelectorAll('.portfolio-card');
-    filterButtons.forEach(btn=>btn.addEventListener('click',()=>{filterButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const filter=btn.dataset.filter;portfolioCards.forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter})}));
+    // Expandable service rows: only react to deliberate pointer movement (ignore stationary cursor during scroll).
+    (() => {
+      const list = document.querySelector('.service-list');
+      if (!list) return;
+      const items = [...list.querySelectorAll('.service-item')];
+      let lastX = null, lastY = null, movedSinceScroll = false;
+
+      function setOpen(activeItem) {
+        items.forEach((item) => {
+          const open = item === activeItem;
+          item.classList.toggle('open', open);
+          item.querySelector('.service-trigger').setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        movedSinceScroll = false;
+      }, { passive: true });
+
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const moved = lastX !== null && (Math.abs(e.clientX - lastX) > 1 || Math.abs(e.clientY - lastY) > 1);
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!moved) return;
+        movedSinceScroll = true;
+        const hovered = e.target.closest('.service-item');
+        setOpen(hovered && list.contains(hovered) ? hovered : null);
+      }, { passive: true });
+
+      list.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'touch' && movedSinceScroll) setOpen(null);
+      });
+
+      items.forEach((item) => {
+        const btn = item.querySelector('.service-trigger');
+        btn.addEventListener('click', () => {
+          const open = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+    })();
+
+    // Santalarch-style Works section: clip-path curtain reveal, title fade, column parallax, staggered item reveal & show more
+    (() => {
+      const works = document.getElementById('work');
+      if (!works) return;
+      const titleWrap = works.querySelector('.title-wrap');
+      const colsWrap = works.querySelector('.columns-list-wrap');
+      const cols = [...works.querySelectorAll('.columns-list__item')];
+      const showMoreBtn = document.getElementById('worksShowMore');
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+      const itemObserver = new IntersectionObserver((entries) => {
+        const batch = [];
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            itemObserver.unobserve(entry.target);
+            batch.push(entry.target);
+          }
+        });
+        batch.forEach((el, idx) => {
+          el.style.transitionDelay = (idx * 0.06).toFixed(2) + 's';
+          el.classList.add('is-visible');
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -5% 0px' });
+
+      works.querySelectorAll('.works-list__item:not(.is-hidden-slot)').forEach((el) => itemObserver.observe(el));
+
+      if (showMoreBtn) {
+        showMoreBtn.addEventListener('click', () => {
+          const hidden = works.querySelectorAll('.works-list__item.is-hidden-slot');
+          hidden.forEach((el, i) => {
+            el.classList.remove('is-hidden-slot');
+            el.style.transitionDelay = (i * 0.06).toFixed(2) + 's';
+            requestAnimationFrame(() => itemObserver.observe(el));
+          });
+          showMoreBtn.closest('.works-button').style.display = 'none';
+        });
+      }
+
+      function updateWorksScroll() {
+        const rect = works.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        const p = clamp01((vh * 0.9 - rect.top) / (vh * 0.65));
+        const insetX = ((1 - p) * 45).toFixed(2);
+        works.style.clipPath = `inset(0 ${insetX}%)`;
+        if (titleWrap) {
+          titleWrap.style.opacity = clamp01((p - 0.15) / 0.65).toFixed(3);
+        }
+        if (window.innerWidth >= 1024 && colsWrap && cols.length === 3) {
+          const cr = colsWrap.getBoundingClientRect();
+          const cp = clamp01((vh - cr.top) / Math.max(1, cr.height));
+          const sideY = 80 + (-140 - 80) * cp;
+          const centerY = 0 + (120 - 0) * cp;
+          const ys = [sideY, centerY, sideY];
+          cols.forEach((col, i) => {
+            col.style.transform = `translate3d(0, ${ys[i].toFixed(1)}px, 0)`;
+          });
+        } else {
+          cols.forEach((col) => { col.style.transform = ''; });
+        }
+      }
+
+      window.addEventListener('scroll', updateWorksScroll, { passive: true });
+      window.addEventListener('resize', updateWorksScroll, { passive: true });
+      updateWorksScroll();
+    })();
 
     // Lazy YouTube embed: loads only after a visitor chooses to play a portfolio item.
     document.querySelectorAll('.video-shell').forEach(shell=>{shell.querySelector('.play-video').addEventListener('click',()=>{const id=shell.dataset.video;if(!id||id.startsWith('VIDEO_ID_')){const status=document.createElement('div');status.className='mono';status.textContent='ADD YOUR YOUTUBE VIDEO ID IN THE HTML';status.style.cssText='position:absolute;z-index:4;inset:auto 10px 12px;background:#111114;color:#fff;padding:9px;text-align:center;font-size:8px';shell.appendChild(status);return}const iframe=document.createElement('iframe');iframe.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;iframe.title='Framivo portfolio video';iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;iframe.loading='lazy';shell.appendChild(iframe);shell.querySelector('.play-video').remove()})});
@@ -660,9 +889,94 @@ FRAMIVO SITE EDITING GUIDE
     // FAQ accordion: one answer open at a time.
     document.querySelectorAll('.faq-question').forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.faq-item'),wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(row=>{row.classList.remove('open');row.querySelector('.faq-question').setAttribute('aria-expanded','false')});if(!wasOpen){item.classList.add('open');button.setAttribute('aria-expanded','true')}}));
 
-    document.getElementById('year').textContent=new Date().getFullYear();
-    // Keep the mobile menu closed when resizing back to desktop.
-    window.addEventListener('resize',()=>{if(innerWidth>760)closeMenu()});
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Smooth momentum gliding scroll (frame-rate-independent lerp so page glides after scrolling stops)
+    (() => {
+      const LERP_SPEED = 3.2;
+      const WHEEL_MULT = 1.15;
+      const getMaxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      let currentY = window.scrollY;
+      let targetY = currentY;
+      let lastTime = 0;
+      let rafId = 0;
+      let stopped = false;
+
+      function animate(now) {
+        rafId = 0;
+        if (stopped) return;
+        const dt = Math.min((now - (lastTime || now)) / 1000, 0.05);
+        lastTime = now;
+
+        const diff = targetY - currentY;
+        if (Math.abs(diff) <= 0.35) {
+          currentY = targetY;
+          window.scrollTo(0, currentY);
+          lastTime = 0;
+          return;
+        }
+
+        currentY += diff * (1 - Math.exp(-LERP_SPEED * dt));
+        window.scrollTo(0, currentY);
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function scrollToY(y) {
+        const max = getMaxScroll();
+        targetY = Math.max(0, Math.min(max, y));
+        if (!rafId) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(animate);
+        }
+      }
+
+      window.__lenis = {
+        stop() {
+          stopped = true;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          lastTime = 0;
+        },
+        start() {
+          stopped = false;
+          currentY = targetY = window.scrollY;
+        },
+        scrollTo(target) {
+          const el = typeof target === 'string' ? document.querySelector(target) : target;
+          if (!el) return;
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          scrollToY(top);
+        }
+      };
+
+      window.addEventListener('wheel', (e) => {
+        if (stopped || e.ctrlKey || document.body.classList.contains('menu-open')) return;
+        if (e.target && e.target.closest && e.target.closest('iframe')) return;
+        e.preventDefault();
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 16;
+        else if (e.deltaMode === 2) dy *= window.innerHeight;
+        scrollToY(targetY + dy * WHEEL_MULT);
+      }, { passive: false });
+
+      window.addEventListener('scroll', () => {
+        if (!rafId) {
+          currentY = targetY = window.scrollY;
+        }
+      }, { passive: true });
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          window.__lenis.scrollTo(target);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
