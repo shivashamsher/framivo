@@ -1163,25 +1163,42 @@ FRAMIVO SITE EDITING GUIDE
       document.addEventListener('pointerdown', unlockAudio, { once: true });
       document.addEventListener('keydown', unlockAudio, { once: true });
 
-      document.querySelectorAll('.video-shell').forEach((shell) => {
+      const videoShells = document.querySelectorAll('.video-shell');
+      const preloadObserver = ('IntersectionObserver' in window)
+        ? new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const initFn = entry.target._ensureVideo;
+              if (typeof initFn === 'function') initFn('metadata');
+              obs.unobserve(entry.target);
+            });
+          }, { rootMargin: '300px 0px' })
+        : null;
+
+      videoShells.forEach((shell) => {
         const localSrc = shell.dataset.src;
         if (!localSrc) return;
         let vid = null;
         let wantPlay = false;
 
-        function ensureVideo() {
-          if (vid) return vid;
+        function ensureVideo(preloadMode = 'auto') {
+          if (vid) {
+            if (preloadMode === 'auto' && vid.preload !== 'auto') vid.preload = 'auto';
+            return vid;
+          }
           vid = document.createElement('video');
           vid.src = localSrc;
           vid.loop = true;
           vid.playsInline = true;
-          vid.preload = 'auto';
+          vid.preload = preloadMode;
           vid.addEventListener('playing', () => {
             if (wantPlay) shell.classList.add('is-playing');
           });
           shell.appendChild(vid);
           return vid;
         }
+        shell._ensureVideo = ensureVideo;
+        if (preloadObserver) preloadObserver.observe(shell);
 
         function startPlay() {
           wantPlay = true;
