@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3mshea97jf3_b.js"
+3:I[5498,["$2"],"InlineScript"]
+4:"/_next/static/chunks/12zzghlqdi8c5.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+7:"/_next/static/chunks/2-ue40fbvxqhl.js"
+8:I[22016,["$2","$7"],""]
+f:I[97367,["$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$4"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$4"],"$15"]
+17:I[27201,["$4"],"IconMark"]
+:HL["/_next/static/chunks/2q1u-04qiq951.css","style"]
+a:X
+d:X
+d:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"offline","children":[["$","div",null,{"className":"offline-frame","children":["$","p",null,{"className":"mono","children":"404 / clip not found"}]}],["$","h1",null,{"children":"Media offline"}],["$","p",null,{"children":"This page was moved, renamed or cut. The rest of the edit is fine."}],["$","$L8",null,{"className":"button","href":"/","children":"Back to the start"}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2-ue40fbvxqhl.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$a"}}]]
+b:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2q1u-04qiq951.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3mshea97jf3_b.js","async":true}]],["$","html",null,{"lang":"en","data-mode":"motion","suppressHydrationWarning":true,"style":{"--img-atlas":"url(/media/atlas.webp)","--img-atlas-m":"url(/media/atlas-m.webp)","--img-before-after":"url(/media/before-after.webp)","--img-film-m":"url(/media/film-m.webp)","--img-grit":"url(/media/grit.webp)","--img-world":"url(/media/world.webp)"},"className":"n4HHsG_variable RQ6fJa_variable","children":["$","body",null,{"children":[["$","$L3",null,{"html":"document.documentElement.dataset.mode=matchMedia(\"(prefers-reduced-motion: reduce)\").matches||!window.WebGL2RenderingContext?\"still\":\"motion\""}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","main",null,{"className":"offline","children":[["$","div",null,{"className":"offline-frame","children":["$","p",null,{"className":"mono","children":"404 / clip not found"}]}],["$","h1",null,{"children":"Media offline"}],["$","p",null,{"children":"This page was moved, renamed or cut. The rest of the edit is fine."}],["$","$L8",null,{"className":"button","href":"/","children":"Back to the start"}]]}],[]]}]]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#dcdbd4"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Media offline | Framivo"}],["$","meta","1",{"name":"description","content":"Scroll-stopping short-form video editing, AI production and digital growth for brands and creators. Raw footage in, ready-to-post content out."}],["$","link","2",{"rel":"canonical","href":"https://www.framivo.in"}],["$","meta","3",{"property":"og:title","content":"Framivo Creative Studio: we engineer attention"}],["$","meta","4",{"property":"og:description","content":"Scroll-stopping short-form video editing, AI production and digital growth for brands and creators. Raw footage in, ready-to-post content out."}],["$","meta","5",{"property":"og:url","content":"https://www.framivo.in"}],["$","meta","6",{"property":"og:site_name","content":"Framivo Creative Studio"}],["$","meta","7",{"property":"og:locale","content":"en_IN"}],["$","meta","8",{"property":"og:image","content":"https://www.framivo.in/opengraph-image.png?opengraph-image.3-41u9sxm89-b.png"}],["$","meta","9",{"property":"og:image:type","content":"image/png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"Framivo: we don't just edit, we engineer attention."}],["$","meta","13",{"property":"og:type","content":"website"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Framivo Creative Studio: we engineer attention"}],["$","meta","16",{"name":"twitter:description","content":"Scroll-stopping short-form video editing, AI production and digital growth for brands and creators. Raw footage in, ready-to-post content out."}],["$","meta","17",{"name":"twitter:image","content":"https://www.framivo.in/opengraph-image.png?opengraph-image.3-41u9sxm89-b.png"}],["$","meta","18",{"name":"twitter:image:alt","content":"Framivo: we don't just edit, we engineer attention."}],["$","meta","19",{"name":"twitter:image:type","content":"image/png"}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","link","22",{"rel":"icon","href":"/icon.png?icon.3eu03112qe3wo.png","sizes":"128x128","type":"image/png"}],["$","$L17","23",{}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$a"}},"u":"$@19","b":"ZU7RERgVddU4aq0Sjbxc_"}
+11:null
+a:300
+19:true
+a:C
+c:"$undefined"
+9:"$undefined"
+18:"$undefined"
+12:"$undefined"
