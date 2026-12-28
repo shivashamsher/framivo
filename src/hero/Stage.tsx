@@ -15,9 +15,9 @@ import { Stills } from "./Stills";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
 
-/** 3D scenes after the hero, and how far up the screen each must reach before it takes the frames. */
-const SCENES: [SceneName, number][] = [["work", 1], ["services", 1], ["process", 1], ["contact", 1]];
-const box9 = { services: ".demo-frame", contact: ".contact-frame" } as Partial<Record<SceneName, string>>;
+/** Sections driven by scroll, and how far up the screen each must reach before it takes the frames. Services has steps but no 3D. */
+const SCENES: [SceneName | "services", number][] = [["services", 1], ["process", 1], ["contact", 1]];
+const box9 = { contact: ".contact-frame" } as Partial<Record<string, string>>;
 
 /** Works out which section owns the frames, and gives each section its own progress. */
 function direct(H: number, cut: boolean) {
@@ -29,11 +29,15 @@ function direct(H: number, cut: boolean) {
     const q = pinned ? Math.min(1, Math.max(0, -r.top / (r.height - H))) : 1 - Math.min(1, Math.max(0, r.top / H));
     const steps = Number(el.dataset.steps);
     if (steps) {
-      const step = Math.min(steps - 1, Math.floor(q * steps));
-      el.dataset.step = String(step);
-      el.style.setProperty("--s", Math.min(1, (q * steps - step) * 1.35 + (step ? 0 : 0.1)).toFixed(3));
+      const step = String(Math.min(steps - 1, Math.floor(q * steps)));
+      // Only the step number follows the scroll. The moves between steps are CSS transitions, so they always run in full.
+      if (el.dataset.step !== step) {
+        el.dataset.step = step;
+        el.querySelectorAll<HTMLElement>("[data-at]").forEach((e) => { e.dataset.at = e.dataset.i === step ? "on" : e.dataset.i! < step ? "past" : "next"; });
+      }
     }
     if (r.top >= H * at) continue;
+    if (name === "services") { el.toggleAttribute("data-seen", true); scene = null; continue; }
     scene = r.bottom > 0 ? name : null;
     film.q = q;
     film.offset = name === "contact" ? r.top : r.top > 0 ? r.top : Math.min(0, r.bottom - H);
@@ -99,9 +103,7 @@ export function Stage() {
     const marks = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
     const sections = [...document.querySelectorAll<HTMLElement>("main > section[id]")];
     const root = document.documentElement;
-    // Written only when they change, so an ordinary scroll step restyles one or two elements.
     let shown = "";
-    const filled = new Map<HTMLElement, string>();
     film.lenis = lenis;
 
     const apply = (p: number) => {
@@ -120,7 +122,7 @@ export function Stage() {
       // Phones get the film's own vertical cut; upright tablets show the wide film at full width.
       const tall = !phone && W / H < 1.2, stacked = phone || tall;
       const f = finalFrame(W, H, phone);
-      const endW = W, endH = tall ? (W * 9) / 16 : phone ? Math.min(H, (W * 16) / 9) : H;
+      const endW = W, endH = tall ? (W * 9) / 16 : H;
       const w = f.w + (endW - f.w) * grow, h = f.h + (endH - f.h) * grow;
       const b = box.current!;
       b.style.visibility = cut ? "visible" : "hidden";
@@ -143,21 +145,14 @@ export function Stage() {
       // The room takes the colour of the scene; bright sections in between leave it as it was.
       if (scene && root.dataset.ground !== scene) root.dataset.ground = scene;
       if (root.hasAttribute("data-title") !== sweep < 0.5) root.toggleAttribute("data-title", sweep < 0.5);
+      const reel = grow > 0.3 && p < at.end + 0.6;
+      if (root.hasAttribute("data-film") !== reel) root.toggleAttribute("data-film", reel);
       setActive(scene !== null);
       setNear(sweep >= 0.8);
       setOpen(grow >= 0.995 && p < at.end + 0.5);
       let current = cut ? "showreel" : "open";
-      const at2: Record<string, number> = { open: span(p, [0, at.cut]), showreel: span(p, [at.cut, at.end]) };
-      sections.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        at2[el.id] = Math.min(1, Math.max(0, (H * 0.5 - r.top) / r.height));
-        if (r.top < H * 0.5) current = el.id;
-      });
-      for (const el of marks) {
-        const at = (at2[el.dataset.scene!] ?? 0).toFixed(2);
-        if (el.tagName === "I" && filled.get(el) !== at) { filled.set(el, at); el.style.setProperty("--at", at); }
-        if (current !== shown) { if (el.dataset.scene === current) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current"); }
-      }
+      sections.forEach((el) => { if (el.getBoundingClientRect().top < H * 0.5) current = el.id; });
+      if (current !== shown) for (const el of marks) { if (el.dataset.scene === current) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current"); }
       shown = current;
     };
     const st = ScrollTrigger.create({

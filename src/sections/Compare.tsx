@@ -83,7 +83,7 @@ export function Compare() {
     <section id="compare" className="compare" aria-labelledby="compare-title">
       <div className="compare-copy">
         <h2 id="compare-title"><Cut>Raw, meet the cut</Cut></h2>
-        <p>One ad for AMAO, before and after. Both sides play the same second. Drag the playhead to see what the edit adds, or jump to a moment.</p>
+        <p>One ad, before and after. Both sides play the same second. Drag the playhead to see what the edit adds, or jump to a moment.</p>
         <ol className="moments">
           {MOMENTS.map(([, time, name], i) => (
             <li key={name}><button type="button" aria-current={moment === i || undefined} onClick={() => jump(i)}><span className="mono">{time}</span>{name}</button></li>
@@ -91,7 +91,7 @@ export function Compare() {
         </ol>
       </div>
       <div className="compare-clip" {...scrub} style={{ "--at": `${at}%` } as CSSProperties}>
-        <video ref={video} poster={`${BASE}/media/before-after.webp`} muted loop playsInline preload="none" aria-label="AMAO ad: the finished edit on the left, the raw takes on the right" />
+        <video ref={video} poster={`${BASE}/media/before-after.webp`} muted loop playsInline preload="none" aria-label="One ad: the finished edit on the left, the raw takes on the right" />
         <canvas ref={raw} className="raw" width={648} height={1152} aria-hidden="true" />
         <b className="tag left">Framivo cut</b><b className="tag right">Raw takes</b>
         <div className="head" aria-hidden="true" />

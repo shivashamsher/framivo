@@ -20,13 +20,9 @@ export const CLIPS: Clip[] = [
   { focus: 0.42, wide: pose(-0.33, 0.26, 0.14, -1, 0, 20, 10) },
   { focus: 0.3, wide: pose(0.0, 0.32, 0.13, -1.2, 5, -8, -6) },
   { focus: 0.5, wide: pose(0.52, 0.36, 0.25, 0.35, 0, -28, 10) },
-  // These four join from the Work wall onwards.
+  // These four join after the hero.
   { focus: 0.45 }, { focus: 0.5 }, { focus: 0.4 }, { focus: 0.4 },
-  // Widescreen projects: only on the Work wall, from their own small video (scripts/extra.sh).
-  { focus: 0.5 }, { focus: 0.5 },
 ];
-/** Clips held by the 4x4 atlas. The rest come from extra.mp4. */
-export const ATLAS = 16;
 /** Seconds into the film where the match cut lands. Its posters are that exact frame. */
 export const FILM_START = 4.3;
 
@@ -77,14 +73,7 @@ export function wallSlots(w: number, h: number, phone: boolean) {
   return slots;
 }
 
-/** The open project, centred: 9:16, or 16:9 for the widescreen ones. Matches .player-box in globals.css. */
-export function playerFrame(w: number, h: number, wide = false) {
-  if (wide) { const width = Math.min(w * 0.92, h * 0.78 * (16 / 9)); return { w: width, h: (width * 9) / 16 }; }
-  const height = Math.min(h * 0.8, w * 0.9 * (16 / 9));
-  return { w: (height * 9) / 16, h: height };
-}
-
-export type SceneName = "hero" | "work" | "services" | "process" | "contact";
+export type SceneName = "hero" | "process" | "contact";
 
 /** Shared by the scroll code (writer) and the WebGL scene (reader). */
 export const film = {
@@ -102,15 +91,5 @@ export const film = {
   q: 0,
   /** On-screen box the frames should fill, for scenes that reserve one in HTML. */
   rect: { x: 0, y: 0, w: 1, h: 1 },
-  work: { pos: 7, vel: 0, dragging: false, list: CLIPS.map((_, i) => i), open: -1, grid: false, onIndex: (() => {}) as (i: number) => void },
-  /** Returns the clip under a screen point, or -1. Set by the WebGL scene. */
-  pick: (() => -1) as (x: number, y: number) => number,
   lenis: null as null | { stop(): void; start(): void; scrollTo(to: number): void },
 };
-
-/** Moves the gallery wall: which clips it holds, and which one is in front. */
-export function setWall(pos: number, list = film.work.list) {
-  film.work.list = list;
-  film.work.pos = Math.min(list.length - 1, Math.max(0, pos));
-  film.work.vel = 0;
-}

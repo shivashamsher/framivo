@@ -28,7 +28,7 @@ export const FILTERS = [
 ] as const;
 export type Filter = (typeof FILTERS)[number][0];
 
-/** Same order as CLIPS in src/hero/layout.ts and the cells of the grid video. */
+/** Shown in this order. Each needs <id>.mp4, <id>.webp and <id>-loop.mp4 in public/media/work (scripts/work.sh, scripts/previews.sh). */
 export const PROJECTS: { id: string; title: string; type: Exclude<Filter, "all">; wide?: boolean }[] = [
   { id: "hyrox-1", title: "HYROX, locked in", type: "hyrox" },
   { id: "estakd", title: "Estak'd", type: "ads" },
@@ -46,7 +46,7 @@ export const PROJECTS: { id: string; title: string; type: Exclude<Filter, "all">
   { id: "resort", title: "Resort launch", type: "creatives" },
   { id: "coach", title: "Coach", type: "talking" },
   { id: "interior", title: "Interior designer", type: "talking" },
-  // Widescreen, so they sit outside the grid video: see scripts/extra.sh and ATLAS in src/hero/layout.ts.
+  // Widescreen: see scripts/extra.sh.
   { id: "estakd-ribbon", title: "Follow the ribbon", type: "ads", wide: true },
   { id: "estakd-rules", title: "Stak'd rules", type: "ads", wide: true },
 ];

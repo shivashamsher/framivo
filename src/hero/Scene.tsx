@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import type { PerspectiveCamera } from "three";
 import { FrameWorld } from "./FrameWorld";
-import { CAMERA, film } from "./layout";
+import { CAMERA } from "./layout";
 
 const FOV = (2 * Math.atan(0.5 / CAMERA) * 180) / Math.PI;
 
@@ -29,17 +29,13 @@ function Frames({ phone, active, near, onReady }: { phone: boolean; active: bool
   }, [world, onReady]);
   useEffect(() => world.setPlaying(active), [world, active]);
   useEffect(() => { if (near) world.loadWall().catch((e) => console.error("Gallery stills:", e)); }, [world, near]);
-  useEffect(() => {
-    film.pick = (x, y) => world.pick(x, y, get().camera);
-    return () => { film.pick = () => -1; };
-  }, [world, get]);
 
   useFrame(({ camera, viewport }, dt) => world.update(dt, camera, viewport.dpr));
   return <primitive object={world.group} />;
 }
 
 export default function Scene({ phone, active, near, onReady, onFail }: { phone: boolean; active: boolean; near: boolean; onReady: () => void; onFail: () => void }) {
-  const max = phone ? 1.25 : 1.5;
+  const max = phone ? 1 : 1.5;
   const [dpr, setDpr] = useState(max);
   const lost = useRef(onFail);
   return (

@@ -1,6 +1,6 @@
 import { BASE } from "@/content";
 import * as THREE from "three";
-import { ATLAS, barHeight, CAMERA, CLIPS, film, finalFrame, playerFrame, wallSlots, type SceneName } from "./layout";
+import { CAMERA, CLIPS, film, finalFrame, wallSlots, type SceneName } from "./layout";
 import { fragment, vertex } from "./shaders";
 
 const RAD = Math.PI / 180;
@@ -45,7 +45,6 @@ export class FrameWorld {
   private offset = 0;
   private index = -1;
   private wall: THREE.Texture | null = null;
-  private extra = false;
   private playing = true;
   private heroMaps: (THREE.Texture | null)[] = [];
   private floor: THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>;
@@ -82,7 +81,6 @@ export class FrameWorld {
   /** Phones use a 3x2 grid video in the hero and the full 4x4 still grid afterwards. */
   private cell(i: number, hero: boolean) {
     if (i === 0) return new THREE.Vector4(0, 0, 1, 1);
-    if (i >= ATLAS) return new THREE.Vector4((i - ATLAS) / (CLIPS.length - ATLAS), 0, 1 / (CLIPS.length - ATLAS), 1);
     const [cols, rows] = this.phone && hero ? [3, 2] : [4, 4];
     return new THREE.Vector4((i % cols) / cols, 1 - (Math.floor(i / cols) + 1) / rows, 1 / cols, 1 / rows);
   }
@@ -127,7 +125,7 @@ export class FrameWorld {
     map.generateMipmaps = false;
     map.minFilter = map.magFilter = THREE.LinearFilter;
     this.textures.push(map);
-    this.frames.forEach((f, i) => { if (i < ATLAS && (i === 0) === (target === "lead")) { this.heroMaps[i] = map; if (!this.phone || i === 0 || this.scene === "hero") f.mesh.material.uniforms.uMap.value = map; } });
+    this.frames.forEach((f, i) => { if ((i === 0) === (target === "lead")) { this.heroMaps[i] = map; if (!this.phone || i === 0 || this.scene === "hero") f.mesh.material.uniforms.uMap.value = map; } });
   }
 
   /** Stills first, then one video for the lead and one shared by every other clip. */
@@ -141,40 +139,19 @@ export class FrameWorld {
       if (this.dead) still.dispose(); else this.setMap(k, still);
     }));
     if (this.dead) return;
-    for (const k of keys) {
+    // Phones play only the lead; the clips around it stay stills.
+    for (const k of this.phone ? (["lead"] as const) : keys) {
       const v = document.createElement("video");
       v.muted = v.loop = v.playsInline = true;
       v.src = `${files[k]}.mp4`;
       v.addEventListener("playing", () => { if (!this.dead) this.setMap(k, new THREE.VideoTexture(v)); }, { once: true });
       this.videos.push(v);
-      v.play().catch(() => {}); // Blocked autoplay (e.g. low power mode) keeps the still.
     }
+    this.run(); // Blocked autoplay (e.g. low power mode) keeps the still.
   }
 
-  /** The widescreen projects: a still, then their own small video. */
-  private async loadExtra() {
-    if (this.extra) return;
-    this.extra = true;
-    const show = (t: THREE.Texture) => {
-      t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter;
-      this.textures.push(t);
-      for (const f of this.frames.slice(ATLAS)) f.mesh.material.uniforms.uMap.value = t;
-    };
-    const still = await new THREE.TextureLoader().loadAsync(`${BASE}/media/extra.webp`);
-    if (this.dead) return still.dispose();
-    show(still);
-    if (this.phone) return; // One video at a time is enough for a phone.
-    const v = document.createElement("video");
-    v.muted = v.loop = v.playsInline = true;
-    v.src = `${BASE}/media/extra.mp4`;
-    v.addEventListener("playing", () => { if (!this.dead) show(new THREE.VideoTexture(v)); }, { once: true });
-    this.videos.push(v);
-    if (this.playing) v.play().catch(() => {});
-  }
-
-  /** Called as the wall gets near. Phones also need the 16-clip still grid for the scenes after the hero. */
+  /** Phones need the 16-clip still grid for the scenes after the hero. */
   async loadWall() {
-    await this.loadExtra();
     if (!this.phone || this.wall) return;
     const t = await new THREE.TextureLoader().loadAsync(`${BASE}/media/atlas.webp`);
     t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;
@@ -186,7 +163,7 @@ export class FrameWorld {
   private swap(hero: boolean) {
     if (!this.phone) return;
     this.frames.forEach((f, i) => {
-      if (!i || i >= ATLAS) return;
+      if (!i) return;
       f.mesh.material.uniforms.uMap.value = hero ? this.heroMaps[i] ?? null : this.wall;
       f.mesh.material.uniforms.uCell.value = this.cell(i, hero);
     });
@@ -194,6 +171,12 @@ export class FrameWorld {
 
   setPlaying(on: boolean) {
     this.playing = on;
+    this.run();
+  }
+
+  /** The videos only play in the hero, where they are what you look at. Later scenes hold their last frame. */
+  private run() {
+    const on = this.playing && this.scene === "hero";
     this.videos.forEach((v) => (on ? v.play().catch(() => {}) : v.pause()));
   }
 
@@ -209,6 +192,7 @@ export class FrameWorld {
       // Keep every frame where it is on screen, then let it travel to its new place.
       for (const f of this.frames) f.pose.y += film.offset - this.offset;
       this.scene = film.scene;
+      this.run();
     }
     this.offset = film.scene === "hero" ? 0 : film.offset;
     this.floor.visible = film.scene === "process";
@@ -280,18 +264,7 @@ export class FrameWorld {
 
   /** Every scene after the hero: each frame travels from wherever it was to its new place. */
   private roam(dt: number, W: number, H: number) {
-    const O = film.offset, w = film.work;
-    if (film.scene === "work") {
-      const last = Math.max(0, w.list.length - 1);
-      if (!w.dragging) {
-        w.pos += w.vel * dt;
-        w.vel *= Math.exp(-dt * 3.2);
-        const home = clamp(Math.round(w.pos), 0, last);
-        if (Math.abs(w.vel) < 1.2 || w.pos < 0 || w.pos > last) { w.vel *= Math.exp(-dt * 8); w.pos += (home - w.pos) * (1 - Math.exp(-dt * 7)); }
-      }
-      const at = w.list[clamp(Math.round(w.pos), 0, last)] ?? -1;
-      if (at !== this.index) { this.index = at; w.onIndex(at); }
-    }
+    const O = film.offset;
     if (film.scene === "process") {
       this.floor.scale.setScalar(H);
       const run = film.q * 2.6;
@@ -300,14 +273,14 @@ export class FrameWorld {
     }
     this.frames.forEach((f, i) => {
       const to = this.target(i, W, H), c = f.pose, u = f.mesh.material.uniforms, m = f.mesh;
-      const rate = film.scene === "work" ? (w.dragging ? 22 : 9) : film.scene === "process" ? 12 : 6.5 - (i % 4) * 0.7;
+      const rate = film.scene === "process" ? 12 : 6.5 - (i % 4) * 0.7;
       const k = 1 - Math.exp(-dt * rate), px = c.x, py = c.y;
       for (const key of Object.keys(c) as (keyof Pose)[]) c[key] += (to[key] - c[key]) * k;
       m.position.set(c.x, c.y - O, c.z);
       m.rotation.set(c.rx, c.ry, c.rz);
       m.scale.set(Math.max(4, c.w), Math.max(4, c.h), 1);
       m.visible = c.alpha > 0.01 && u.uMap.value !== null;
-      m.renderOrder = c.z + (w.open === i && film.scene === "work" ? 1e4 : 0);
+      m.renderOrder = c.z;
       const vx = (c.x - px) / Math.max(dt, 0.001), vy = (c.y - py) / Math.max(dt, 0.001);
       u.uSmear.value.set(clamp(vx * 0.008, -40, 40), clamp(vy * 0.008, -40, 40));
       u.uBend.value = clamp(vx * 0.012, -30, 30);
@@ -326,26 +299,10 @@ export class FrameWorld {
   }
 
   private target(i: number, W: number, H: number): Pose {
-    const { phone, work, rect, q, offset: O } = film;
-    const away: Pose = { x: odd(i, 1) * W * 0.5, y: odd(i, 2) * H * 0.35, z: -H * 1.7, rx: 0, ry: 0, rz: odd(i, 3) * 0.4, w: H * 0.2, h: H * 0.3, alpha: 0, done: 0, dim: 0.3 };
+    const { phone, rect, q, offset: O } = film;
     // Centre of the reserved HTML box, in this scene's own coordinates.
     const cx = rect.x + rect.w / 2 - W / 2, cy = H / 2 - (rect.y + rect.h / 2) + O;
 
-    if (film.scene === "work") {
-      if (work.open === i) { const p = playerFrame(W, H, i >= ATLAS); return { x: 0, y: O, z: 0, rx: 0, ry: 0, rz: 0, ...p, alpha: 1, done: 1, dim: 1 }; }
-      const k = work.list.indexOf(i);
-      if (k < 0 || work.grid) return away;
-      const h = H * (phone ? 0.47 : 0.5), w = (h * 9) / 16, R = phone ? W * 1.9 : W * 0.95;
-      const raw = ((k - work.pos) * (w + (phone ? 14 : 22))) / R, a = clamp(raw, -1.1, 1.1), front = 1 - Math.min(1, Math.abs(k - work.pos));
-      return {
-        x: Math.sin(a) * R, y: (phone ? H * 0.015 : -H * 0.015) - barHeight(phone) * 0.8, z: R * (1 - Math.cos(a)) * 0.75 + front * H * 0.06, rx: 0, ry: -a * 0.95, rz: 0, w, h,
-        alpha: Math.abs(raw) > 1.05 ? 0 : 1, done: 1, dim: work.open >= 0 ? 0.2 : 0.5 + front * 0.5,
-      };
-    }
-    if (i >= ATLAS) return away;
-    if (film.scene === "services") {
-      return i === 8 ? { x: cx, y: cy, z: 0, rx: 0, ry: 0, rz: 0, w: rect.w, h: rect.h, alpha: 1, done: 1, dim: 1 } : away;
-    }
     if (film.scene === "process") {
       // Far clips are loose and raw. They fall in line, get cut at the playhead, then stand up finished.
       const z = (-0.42 - i * 0.13 + q * 2.6) * H, lane = i % 3;
@@ -367,14 +324,6 @@ export class FrameWorld {
       z: odd(i, 8) * H * 0.4 * loose, rx: odd(i, 9) * 0.7 * loose, ry: odd(i, 10) * 0.9 * loose, rz: odd(i, 11) * 0.5 * loose,
       w, h, alpha: 1, done: loose < 0.5 ? 1 : 0, dim: 1,
     };
-  }
-
-  /** The clip under a screen point, or -1. */
-  pick(x: number, y: number, camera: THREE.Camera) {
-    this.ray.setFromCamera(new THREE.Vector2((x / film.w) * 2 - 1, 1 - (y / film.h) * 2), camera);
-    const seen = this.frames.filter((f) => f.mesh.visible && f.pose.alpha > 0.5).map((f) => f.mesh);
-    const hit = this.ray.intersectObjects(seen, false).sort((a, b) => b.object.renderOrder - a.object.renderOrder)[0];
-    return hit ? (hit.object.userData.i as number) : -1;
   }
 
   /** Hovering or dragging across a raw clip previews its finished grade. */
@@ -401,7 +350,7 @@ export class FrameWorld {
     this.videos = [];
     this.frames.forEach((f) => { f.mesh.material.uniforms.uMap.value = null; });
     this.textures.forEach((t) => t.dispose());
-    this.wall = null; this.extra = false;
+    this.wall = null;
     this.floor.geometry.dispose();
     this.floor.material.dispose();
     this.geometry.dispose();

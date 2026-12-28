@@ -1,19 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BASE, CONSULT, EMAIL, INSTAGRAM, LINKEDIN, NUMBERS, WHATSAPP } from "@/content";
 
 const SCENES: [name: string, id: string][] = [
   ["Home", "open"], ["Showreel", "showreel"], ["Work", "work"], ["Clients", "clients"], ["Services", "services"], ["Before / after", "compare"],
   ["Why Framivo", "why"], ["Process", "process"], ...(NUMBERS.length ? [["Numbers", "numbers"] as [string, string]] : []), ["FAQ", "faq"], ["Contact", "contact"],
 ];
+/** The ones that fit across a desktop bar. The rest are a scroll away, and all are in the phone menu. */
+const MAIN = ["work", "clients", "services", "process", "faq", "contact"];
 const LINKS = [["WhatsApp", WHATSAPP && `https://wa.me/${WHATSAPP}`], ["Instagram", INSTAGRAM], ["LinkedIn", LINKEDIN]].filter(([, href]) => href);
 
-/** Logo, place on the page, main action and the three-line button. Stage.tsx sets --at and aria-current on every [data-scene]. */
+/** Logo, links and one action. It steps aside while you scroll down and comes back when you scroll up. Stage.tsx sets aria-current on every [data-scene]. */
 export function Header() {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const scroll = () => {
+      const y = window.scrollY, by = y - last;
+      if (Math.abs(by) < 6) return;
+      last = y;
+      root.current!.toggleAttribute("data-away", by > 0 && y > 120);
+    };
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -31,36 +45,23 @@ export function Header() {
   const close = () => setOpen(false);
   return (
     <header className="top" ref={root} data-open={open || undefined} onBlur={(e) => { if (e.relatedTarget && !root.current!.contains(e.relatedTarget)) close(); }}>
-      <div className="shade" aria-hidden="true" />
       <div className="top-bar">
         <a className="logo" href="#open" aria-label="Framivo Creative Studio, back to start" onClick={close}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${BASE}/logo.png`} width={500} height={123} alt="" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${BASE}/logo-ink.png`} width={500} height={123} alt="" />
         </a>
-        <div className="where" aria-hidden="true">
-          <div>{SCENES.map(([name, id]) => <span key={id} data-scene={id}>{name}</span>)}</div>
-          <div className="strip">{SCENES.map(([, id]) => <i key={id} data-scene={id} />)}</div>
-        </div>
-        <div className="top-end">
-          <a className="button" href={CONSULT} onClick={close}>Get a free consult</a>
-          <button ref={button} type="button" className="lines" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}<span aria-hidden="true"><i /><i /><i /></span></button>
-        </div>
+        <nav className="links" aria-label="Main">
+          {SCENES.filter(([, id]) => MAIN.includes(id)).map(([name, id]) => <a key={id} href={`#${id}`} data-scene={id}>{name}</a>)}
+        </nav>
+        <a className="button" href={CONSULT} onClick={close}>Get a free consult</a>
+        <button ref={button} type="button" className="lines" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}><i /><i /><i /></button>
       </div>
-      <nav id="menu" className="panel" aria-label="Main" data-lenis-prevent>
-        <ol>
-          {SCENES.map(([name, id], i) => (
-            <li key={id} style={{ "--i": i } as CSSProperties}>
-              <a href={`#${id}`} data-scene={id} onClick={close}>{name}</a>
-            </li>
-          ))}
-        </ol>
+      <nav id="menu" className="panel" aria-label="Menu" data-lenis-prevent>
+        <ol>{SCENES.map(([name, id]) => <li key={id}><a href={`#${id}`} data-scene={id} onClick={close}>{name}</a></li>)}</ol>
+        <a className="button" href={CONSULT} onClick={close}>Get a free consult</a>
         <div className="panel-foot">
           <a href={`mailto:${EMAIL}`}>Email</a>
           {LINKS.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noreferrer">{name}</a>)}
-          <a className="button" href={CONSULT} onClick={close}>Get a free consult</a>
-          <p>Video editing &amp; creative studio, India</p>
         </div>
       </nav>
     </header>
