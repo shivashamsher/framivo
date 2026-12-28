@@ -1,14 +1,24 @@
 export const EMAIL = "framivostudio@gmail.com";
-/** Folder the site is served from, such as "/framivo" on GitHub Pages. Empty on its own domain. Set by the deploy workflow. */
+/** Folder the site is served from, such as "/framivo" on GitHub Pages. Empty on its own domain. */
 export const BASE = process.env.NEXT_PUBLIC_BASE ?? "";
-/** Full address of the live site, for search engines and link previews. Set by the deploy workflow. */
+/** Full address of the live site, for search engines and link previews. */
 export const SITE = process.env.NEXT_PUBLIC_SITE || "https://www.framivo.in";
+export const CONSULT = "#contact";
 export const INSTAGRAM = "https://www.instagram.com/framivo.in/";
-// These two buttons go live once filled in. Until then they only show in development, marked "Link needed".
 /** Digits only, with country code, such as 919876543210. */
-export const WHATSAPP = "";
-/** Full address, such as https://www.linkedin.com/in/your-name/. The one on the old site is broken. */
-export const LINKEDIN = "";
+export const WHATSAPP = "919835917035";
+export const LINKEDIN = "https://www.linkedin.com/in/shivashamsher";
+
+/** Client logos, in the order they run. Pictures are public/media/logos/<id>.webp, built by scripts/logos.mjs. */
+export const CLIENTS: [id: string, name: string][] = [
+  ["tata", "Tata Motors"], ["kissu", "Kissu"], ["divinespace", "DivineSpace Architecture & Interiors"], ["jinee", "Jinee"], ["estakd", "Estak'd"],
+  ["avro", "Avro Furniture"], ["glassfixx", "Glass Fixx"], ["grandpaa", "GrandPaa Resort"], ["luxora", "Luxora PR & Marketing Agency"], ["rkw", "RKW Ramesh Kolhu Wale"],
+  ["umami", "Umami Wok"], ["frame", "Frame Your Brand"], ["sukkati", "Sukkati Sampoorna Care"], ["premit", "Premit Brothers Career Mantra"], ["trek", "Travel agency"],
+  ["namakmirch", "Namak Mirch"], ["homebroadband", "Home Broadband Services"], ["xylo", "Xylo Media Marketing Advertisement"], ["akshay", "Akshay Sharma"], ["prismedia", "Prismedia"], ["glamglow", "Glam & Glow Beauty Lounge"],
+];
+
+/** Drive folder with the full-quality edits. The link shows under Work and as a Contact button once filled in. */
+export const PORTFOLIO = "https://drive.google.com/drive/folders/1-7EGYfx21L5Ot-RzJmSBIunkuYQs6RS2";
 
 /** Confirmed figures only. The section stays off the site while this is empty. */
 export const NUMBERS: { value: string; label: string }[] = [];
@@ -19,7 +29,7 @@ export const FILTERS = [
 export type Filter = (typeof FILTERS)[number][0];
 
 /** Same order as CLIPS in src/hero/layout.ts and the cells of the grid video. */
-export const PROJECTS: { id: string; title: string; type: Exclude<Filter, "all"> }[] = [
+export const PROJECTS: { id: string; title: string; type: Exclude<Filter, "all">; wide?: boolean }[] = [
   { id: "hyrox-1", title: "HYROX, locked in", type: "hyrox" },
   { id: "estakd", title: "Estak'd", type: "ads" },
   { id: "jinee", title: "Jinee", type: "ads" },
@@ -36,6 +46,9 @@ export const PROJECTS: { id: string; title: string; type: Exclude<Filter, "all">
   { id: "resort", title: "Resort launch", type: "creatives" },
   { id: "coach", title: "Coach", type: "talking" },
   { id: "interior", title: "Interior designer", type: "talking" },
+  // Widescreen, so they sit outside the grid video: see scripts/extra.sh and ATLAS in src/hero/layout.ts.
+  { id: "estakd-ribbon", title: "Follow the ribbon", type: "ads", wide: true },
+  { id: "estakd-rules", title: "Stak'd rules", type: "ads", wide: true },
 ];
 
 export const SERVICES = [

@@ -1,6 +1,6 @@
 import { BASE } from "@/content";
 import * as THREE from "three";
-import { CAMERA, CLIPS, film, finalFrame, playerFrame, wallSlots, type SceneName } from "./layout";
+import { ATLAS, barHeight, CAMERA, CLIPS, film, finalFrame, playerFrame, wallSlots, type SceneName } from "./layout";
 import { fragment, vertex } from "./shaders";
 
 const RAD = Math.PI / 180;
@@ -45,6 +45,8 @@ export class FrameWorld {
   private offset = 0;
   private index = -1;
   private wall: THREE.Texture | null = null;
+  private extra = false;
+  private playing = true;
   private heroMaps: (THREE.Texture | null)[] = [];
   private floor: THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>;
 
@@ -80,6 +82,7 @@ export class FrameWorld {
   /** Phones use a 3x2 grid video in the hero and the full 4x4 still grid afterwards. */
   private cell(i: number, hero: boolean) {
     if (i === 0) return new THREE.Vector4(0, 0, 1, 1);
+    if (i >= ATLAS) return new THREE.Vector4((i - ATLAS) / (CLIPS.length - ATLAS), 0, 1 / (CLIPS.length - ATLAS), 1);
     const [cols, rows] = this.phone && hero ? [3, 2] : [4, 4];
     return new THREE.Vector4((i % cols) / cols, 1 - (Math.floor(i / cols) + 1) / rows, 1 / cols, 1 / rows);
   }
@@ -124,7 +127,7 @@ export class FrameWorld {
     map.generateMipmaps = false;
     map.minFilter = map.magFilter = THREE.LinearFilter;
     this.textures.push(map);
-    this.frames.forEach((f, i) => { if ((i === 0) === (target === "lead")) { this.heroMaps[i] = map; if (!this.phone || i === 0 || this.scene === "hero") f.mesh.material.uniforms.uMap.value = map; } });
+    this.frames.forEach((f, i) => { if (i < ATLAS && (i === 0) === (target === "lead")) { this.heroMaps[i] = map; if (!this.phone || i === 0 || this.scene === "hero") f.mesh.material.uniforms.uMap.value = map; } });
   }
 
   /** Stills first, then one video for the lead and one shared by every other clip. */
@@ -148,8 +151,30 @@ export class FrameWorld {
     }
   }
 
-  /** Phones only: the 16-clip still grid for the scenes after the hero. */
+  /** The widescreen projects: a still, then their own small video. */
+  private async loadExtra() {
+    if (this.extra) return;
+    this.extra = true;
+    const show = (t: THREE.Texture) => {
+      t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter;
+      this.textures.push(t);
+      for (const f of this.frames.slice(ATLAS)) f.mesh.material.uniforms.uMap.value = t;
+    };
+    const still = await new THREE.TextureLoader().loadAsync(`${BASE}/media/extra.webp`);
+    if (this.dead) return still.dispose();
+    show(still);
+    if (this.phone) return; // One video at a time is enough for a phone.
+    const v = document.createElement("video");
+    v.muted = v.loop = v.playsInline = true;
+    v.src = `${BASE}/media/extra.mp4`;
+    v.addEventListener("playing", () => { if (!this.dead) show(new THREE.VideoTexture(v)); }, { once: true });
+    this.videos.push(v);
+    if (this.playing) v.play().catch(() => {});
+  }
+
+  /** Called as the wall gets near. Phones also need the 16-clip still grid for the scenes after the hero. */
   async loadWall() {
+    await this.loadExtra();
     if (!this.phone || this.wall) return;
     const t = await new THREE.TextureLoader().loadAsync(`${BASE}/media/atlas.webp`);
     t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;
@@ -161,13 +186,14 @@ export class FrameWorld {
   private swap(hero: boolean) {
     if (!this.phone) return;
     this.frames.forEach((f, i) => {
-      if (!i) return;
+      if (!i || i >= ATLAS) return;
       f.mesh.material.uniforms.uMap.value = hero ? this.heroMaps[i] ?? null : this.wall;
       f.mesh.material.uniforms.uCell.value = this.cell(i, hero);
     });
   }
 
   setPlaying(on: boolean) {
+    this.playing = on;
     this.videos.forEach((v) => (on ? v.play().catch(() => {}) : v.pause()));
   }
 
@@ -187,10 +213,6 @@ export class FrameWorld {
     this.offset = film.scene === "hero" ? 0 : film.offset;
     this.floor.visible = film.scene === "process";
     this.ptr.lerp(this.ndc.set(film.pointer.over ? film.pointer.x : 0, film.pointer.over ? film.pointer.y : 0), 1 - Math.exp(-dt * 5));
-
-    // Speed ramp: footage runs faster while the visitor scrolls.
-    const rate = Math.round(Math.min(3, 1 + Math.abs(film.speed) * 0.04) * 4) / 4;
-    for (const v of this.videos) if (v.playbackRate !== rate) v.playbackRate = rate;
 
     if (film.scene !== "hero") { document.documentElement.removeAttribute("data-blade"); return this.roam(dt, W, H); }
     this.scrub(camera, dt);
@@ -310,16 +332,17 @@ export class FrameWorld {
     const cx = rect.x + rect.w / 2 - W / 2, cy = H / 2 - (rect.y + rect.h / 2) + O;
 
     if (film.scene === "work") {
-      if (work.open === i) { const p = playerFrame(W, H); return { x: 0, y: O, z: 0, rx: 0, ry: 0, rz: 0, ...p, alpha: 1, done: 1, dim: 1 }; }
+      if (work.open === i) { const p = playerFrame(W, H, i >= ATLAS); return { x: 0, y: O, z: 0, rx: 0, ry: 0, rz: 0, ...p, alpha: 1, done: 1, dim: 1 }; }
       const k = work.list.indexOf(i);
       if (k < 0 || work.grid) return away;
       const h = H * (phone ? 0.47 : 0.5), w = (h * 9) / 16, R = phone ? W * 1.9 : W * 0.95;
       const raw = ((k - work.pos) * (w + (phone ? 14 : 22))) / R, a = clamp(raw, -1.1, 1.1), front = 1 - Math.min(1, Math.abs(k - work.pos));
       return {
-        x: Math.sin(a) * R, y: phone ? H * 0.015 : -H * 0.015, z: R * (1 - Math.cos(a)) * 0.75 + front * H * 0.06, rx: 0, ry: -a * 0.95, rz: 0, w, h,
+        x: Math.sin(a) * R, y: (phone ? H * 0.015 : -H * 0.015) - barHeight(phone) * 0.8, z: R * (1 - Math.cos(a)) * 0.75 + front * H * 0.06, rx: 0, ry: -a * 0.95, rz: 0, w, h,
         alpha: Math.abs(raw) > 1.05 ? 0 : 1, done: 1, dim: work.open >= 0 ? 0.2 : 0.5 + front * 0.5,
       };
     }
+    if (i >= ATLAS) return away;
     if (film.scene === "services") {
       return i === 8 ? { x: cx, y: cy, z: 0, rx: 0, ry: 0, rz: 0, w: rect.w, h: rect.h, alpha: 1, done: 1, dim: 1 } : away;
     }
@@ -378,7 +401,7 @@ export class FrameWorld {
     this.videos = [];
     this.frames.forEach((f) => { f.mesh.material.uniforms.uMap.value = null; });
     this.textures.forEach((t) => t.dispose());
-    this.wall = null;
+    this.wall = null; this.extra = false;
     this.floor.geometry.dispose();
     this.floor.material.dispose();
     this.geometry.dispose();

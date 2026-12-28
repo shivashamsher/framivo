@@ -1,6 +1,7 @@
 import { Stage } from "@/hero/Stage";
-import { Timeline } from "@/hero/Timeline";
 import { BASE, EMAIL, FAQS, INSTAGRAM, LINKEDIN, SERVICES, SITE } from "@/content";
+import { Header } from "@/components/Header";
+import { Clients } from "@/sections/Clients";
 import { Compare } from "@/sections/Compare";
 import { Contact } from "@/sections/Contact";
 import { Services } from "@/sections/Services";
@@ -27,16 +28,11 @@ export default function Home() {
       {/* The first frames on screen are CSS backgrounds, which browsers otherwise find late. */}
       <link rel="preload" as="image" href={`${BASE}/media/atlas-m.webp`} media="(max-width: 767px)" fetchPriority="high" />
       <link rel="preload" as="image" href={`${BASE}/media/atlas.webp`} media="(min-width: 768px)" fetchPriority="high" />
-      <header className="top">
-        <a href="#open" aria-label="Framivo Creative Studio, back to start">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${BASE}/logo-ink.png`} width={500} height={123} alt="Framivo Creative Studio" />
-        </a>
-        <p>Video editing &amp; creative studio, India</p>
-      </header>
+      <Header />
       <main>
         <Stage />
         <Work />
+        <Clients />
         <Services />
         <Compare />
         <Why />
@@ -45,7 +41,6 @@ export default function Home() {
         <Faq />
         <Contact />
       </main>
-      <Timeline />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );

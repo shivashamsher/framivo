@@ -39,7 +39,7 @@ function Frames({ phone, active, near, onReady }: { phone: boolean; active: bool
 }
 
 export default function Scene({ phone, active, near, onReady, onFail }: { phone: boolean; active: boolean; near: boolean; onReady: () => void; onFail: () => void }) {
-  const max = phone ? 1.5 : 1.75;
+  const max = phone ? 1.25 : 1.5;
   const [dpr, setDpr] = useState(max);
   const lost = useRef(onFail);
   return (

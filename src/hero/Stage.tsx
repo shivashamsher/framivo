@@ -7,16 +7,16 @@ import Lenis from "lenis";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Cut } from "@/components/Cut";
+import { CONSULT } from "@/content";
 import { film, finalFrame, PHASES, PHONE, type SceneName } from "./layout";
 import { Reel } from "./Reel";
 import { Stills } from "./Stills";
-import { CONSULT } from "./Timeline";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
 
 /** 3D scenes after the hero, and how far up the screen each must reach before it takes the frames. */
-const SCENES: [SceneName, number][] = [["work", 1], ["services", 0.5], ["process", 1], ["contact", 1]];
+const SCENES: [SceneName, number][] = [["work", 1], ["services", 1], ["process", 1], ["contact", 1]];
 const box9 = { services: ".demo-frame", contact: ".contact-frame" } as Partial<Record<SceneName, string>>;
 
 /** Works out which section owns the frames, and gives each section its own progress. */
@@ -96,8 +96,12 @@ export function Stage() {
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
-    const bar = () => document.querySelectorAll<HTMLElement>("[data-scene]");
-    const sections = () => document.querySelectorAll<HTMLElement>("main > section[id]");
+    const marks = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
+    const sections = [...document.querySelectorAll<HTMLElement>("main > section[id]")];
+    const root = document.documentElement;
+    // Written only when they change, so an ordinary scroll step restyles one or two elements.
+    let shown = "";
+    const filled = new Map<HTMLElement, string>();
     film.lenis = lenis;
 
     const apply = (p: number) => {
@@ -106,7 +110,7 @@ export function Stage() {
       const sweep = span(p, at.sweep), collapse = span(p, at.collapse), grow = gsap.parseEase("power2.inOut")(span(p, at.expand));
       const start = phone ? 7 : 14, x = start + (W + 6 - start) * sweep;
       const cut = p >= at.cut, scene = direct(H, cut);
-      Object.assign(film, { p, w: W, h: H, phone, playhead: sweep === 0 ? 0 : x, collapse, speed: lenis.velocity });
+      Object.assign(film, { p, w: W, h: H, phone, playhead: sweep === 0 ? 0 : x, collapse });
 
       line.current!.style.transform = `translate3d(${x}px,0,0)`;
       // The playhead cuts from the title to the footage.
@@ -137,23 +141,24 @@ export function Stage() {
       // The match cut: from here the HTML reel replaces the WebGL frame.
       room.current!.style.visibility = scene ? "visible" : "hidden";
       // The room takes the colour of the scene; bright sections in between leave it as it was.
-      if (scene) document.documentElement.dataset.ground = scene;
-      document.documentElement.toggleAttribute("data-title", sweep < 0.5);
+      if (scene && root.dataset.ground !== scene) root.dataset.ground = scene;
+      if (root.hasAttribute("data-title") !== sweep < 0.5) root.toggleAttribute("data-title", sweep < 0.5);
       setActive(scene !== null);
       setNear(sweep >= 0.8);
       setOpen(grow >= 0.995 && p < at.end + 0.5);
       let current = cut ? "showreel" : "open";
       const at2: Record<string, number> = { open: span(p, [0, at.cut]), showreel: span(p, [at.cut, at.end]) };
-      sections().forEach((el) => {
+      sections.forEach((el) => {
         const r = el.getBoundingClientRect();
         at2[el.id] = Math.min(1, Math.max(0, (H * 0.5 - r.top) / r.height));
         if (r.top < H * 0.5) current = el.id;
       });
-      bar().forEach((el) => {
-        const id = el.dataset.scene!;
-        el.style.setProperty("--at", (at2[id] ?? 0).toFixed(3));
-        if (id === current) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
-      });
+      for (const el of marks) {
+        const at = (at2[el.dataset.scene!] ?? 0).toFixed(2);
+        if (el.tagName === "I" && filled.get(el) !== at) { filled.set(el, at); el.style.setProperty("--at", at); }
+        if (current !== shown) { if (el.dataset.scene === current) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current"); }
+      }
+      shown = current;
     };
     const st = ScrollTrigger.create({
       trigger: track.current, start: "top top", end: "max", invalidateOnRefresh: true,

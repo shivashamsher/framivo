@@ -2,6 +2,7 @@
 
 import { BASE } from "@/content";
 import { Cut } from "@/components/Cut";
+import { useScrub } from "@/components/useScrub";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /** Moments in the AMAO ad where the edit does the most. */
@@ -58,6 +59,7 @@ export function Compare() {
     m.cut.gain.setTargetAtTime(k, m.ctx.currentTime, 0.04);
     m.raw.gain.setTargetAtTime(1 - k, m.ctx.currentTime, 0.04);
   };
+  const scrub = useScrub(() => at, (v) => { setAt(v); blend(v); });
   const run = () => { stopped.current = false; video.current!.play().catch(() => {}); };
   const listen = () => {
     const v = video.current!, next = !sound;
@@ -88,12 +90,12 @@ export function Compare() {
           ))}
         </ol>
       </div>
-      <div className="compare-clip" style={{ "--at": `${at}%` } as CSSProperties}>
+      <div className="compare-clip" {...scrub} style={{ "--at": `${at}%` } as CSSProperties}>
         <video ref={video} poster={`${BASE}/media/before-after.webp`} muted loop playsInline preload="none" aria-label="AMAO ad: the finished edit on the left, the raw takes on the right" />
         <canvas ref={raw} className="raw" width={648} height={1152} aria-hidden="true" />
         <b className="tag left">Framivo cut</b><b className="tag right">Raw takes</b>
         <div className="head" aria-hidden="true" />
-        <input type="range" min={0} max={100} value={at} onChange={(e) => { setAt(+e.target.value); blend(+e.target.value); }} aria-label="Playhead: how much of the clip is finished" aria-valuetext={`${at}% finished`} />
+        <input type="range" min={0} max={100} value={Math.round(at)} onChange={(e) => { setAt(+e.target.value); blend(+e.target.value); }} aria-label="Playhead: how much of the clip is finished" aria-valuetext={`${Math.round(at)}% finished`} />
         <div className="clip-keys">
           <button type="button" onClick={() => { if (playing) { stopped.current = true; video.current!.pause(); } else run(); }}>{playing ? "Pause" : "Play"}</button>
           <button type="button" aria-pressed={sound} onClick={listen}>{sound ? "Sound on" : "Sound off"}</button>

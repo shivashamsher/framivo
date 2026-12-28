@@ -19,11 +19,11 @@ grid(){ # cols count cellw cellh
   local s="" l="" k; for ((k=0;k<$2;k++)); do s+="[$k:v]scale=$3:$4[v$k];"; done
   for ((k=0;k<$2;k++)); do s+="[v$k]"; l+="$((k%$1*$3))_$((k/$1*$4))|"; done
   echo "${s}xstack=inputs=$2:layout=${l%|}:fill=black"; }
-ffmpeg -v error -y "${IN[@]}" -filter_complex "$(grid 4 16 320 568)" $V -crf 28 "$OUT/atlas.mp4" &
-ffmpeg -v error -y "${IN[@]}" -filter_complex "$(grid 3 6 272 480)" $V -crf 28 "$OUT/atlas-m.mp4" &
-ffmpeg -v error -y -i "$W/c0.mp4" $V -crf 27 "$OUT/lead.mp4" &
+ffmpeg -v error -y "${IN[@]}" -filter_complex "$(grid 4 16 256 454)" -r 24 $V -crf 29 "$OUT/atlas.mp4" &
+ffmpeg -v error -y "${IN[@]}" -filter_complex "$(grid 3 6 224 396)" -r 24 $V -crf 29 "$OUT/atlas-m.mp4" &
+ffmpeg -v error -y -i "$W/c0.mp4" -vf scale=540:960 -r 24 $V -crf 28 "$OUT/lead.mp4" &
 R="-c:v libx264 -preset slow -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k"
-ffmpeg -v error -y -i "$FILM/FRAMIVO-hero_16x9_1080p.mp4" $R -crf 25 "$OUT/film.mp4" &
+ffmpeg -v error -y -i "$FILM/FRAMIVO-hero_16x9_1080p.mp4" -vf scale=1280:-2 $R -crf 25 "$OUT/film.mp4" &
 ffmpeg -v error -y -i "$FILM/FRAMIVO-hero_9x16_1080x1920.mp4" -vf scale=720:-2 $R -crf 26 "$OUT/film-m.mp4" &
 # The film starts on this frame (FILM_START in src/hero/layout.ts), so the cut runs straight into it.
 ffmpeg -v error -y -ss 4.3 -i "$FILM/FRAMIVO-hero_16x9_1080p.mp4" -frames:v 1 -quality 72 "$OUT/film.webp" &

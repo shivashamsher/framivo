@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BASE, FILTERS, PROJECTS, type Filter } from "@/content";
+import { BASE, FILTERS, PORTFOLIO, PROJECTS, type Filter } from "@/content";
 import { film, setWall } from "@/hero/layout";
 
 const label = (type: string) => FILTERS.find(([id]) => id === type)![1];
@@ -44,7 +44,7 @@ export function Work() {
     setOpen(i);
     setFailed(false);
     if (!dialog.current!.open) dialog.current!.showModal();
-    v.poster = `${BASE}/media/work/${PROJECTS[i].id}.webp`;
+    v.poster = `${BASE}/media/work/${PROJECTS[i].id}${PROJECTS[i].wide ? "-wide" : ""}.webp`;
     v.src = `${BASE}/media/work/${PROJECTS[i].id}.mp4`;
     v.play().catch(() => {}); // If the browser refuses, the controls are there.
   }, []);
@@ -120,6 +120,7 @@ export function Work() {
             <button type="button" aria-pressed={!grid} onClick={() => setGrid(false)}>Wall</button>
             <button type="button" aria-pressed={grid} onClick={() => setGrid(true)}>Grid</button>
           </div>
+          {PORTFOLIO && <a className="full" href={PORTFOLIO} target="_blank" rel="noreferrer">Full quality ↗</a>}
         </div>
       </div>
 
@@ -154,7 +155,7 @@ export function Work() {
           if (e.key === "ArrowRight") next(1);
           if (e.key === "ArrowLeft") next(-1);
         }}>
-        <div className="player-box">
+        <div className="player-box" data-wide={open >= 0 && PROJECTS[open].wide}>
           <video ref={video} controls playsInline loop onError={() => open >= 0 && setFailed(true)} />
           {failed && <p role="alert">This video didn&apos;t load. Check your connection and try again.</p>}
         </div>
