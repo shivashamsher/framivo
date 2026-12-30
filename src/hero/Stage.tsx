@@ -7,6 +7,7 @@ import Lenis from "lenis";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Cut } from "@/components/Cut";
+import { READY } from "@/components/Loader";
 import { CONSULT } from "@/content";
 import { film, finalFrame, PHASES, PHONE, type SceneName } from "./layout";
 import { Reel } from "./Reel";
@@ -67,10 +68,11 @@ export function Stage() {
   const goStill = useCallback(() => {
     document.documentElement.dataset.mode = "still";
     setMode("still");
+    window.dispatchEvent(new Event(READY));
   }, []);
 
   // Stable, because the 3D scene reloads if this changes.
-  const onReady = useCallback(() => setReady(true), []);
+  const onReady = useCallback(() => { setReady(true); window.dispatchEvent(new Event(READY)); }, []);
 
   // 3D waits until the page has loaded and the browser is idle.
   useEffect(() => {

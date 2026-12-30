@@ -1,5 +1,6 @@
 import { Stage } from "@/hero/Stage";
 import { BASE, EMAIL, FAQS, INSTAGRAM, LINKEDIN, SERVICES, SITE } from "@/content";
+import { Loader } from "@/components/Loader";
 import { Header } from "@/components/Header";
 import { Clients } from "@/sections/Clients";
 import { Compare } from "@/sections/Compare";
@@ -28,6 +29,7 @@ export default function Home() {
       {/* The first frames on screen are CSS backgrounds, which browsers otherwise find late. */}
       <link rel="preload" as="image" href={`${BASE}/media/atlas-m.webp`} media="(max-width: 767px)" fetchPriority="high" />
       <link rel="preload" as="image" href={`${BASE}/media/atlas.webp`} media="(min-width: 768px)" fetchPriority="high" />
+      <Loader />
       <Header />
       <main>
         <Stage />

@@ -1,5 +1,5 @@
-// Cuts the client logos out of their backgrounds, sharpens the small ones, and saves each twice as a transparent WebP:
-// <id>.webp in its own colours for a dark page, and <id>-raw.webp as a one-ink violet print.
+// Cuts the client logos out of their backgrounds, sharpens the small ones, and saves each as a transparent WebP
+// in its own colours for a dark page.
 // Usage: node scripts/logos.mjs <folder with the client logo files>
 // To add a client: add an entry here, run this, then add the same id to CLIENTS in src/content.ts.
 import { mkdirSync } from "node:fs";
@@ -89,11 +89,5 @@ async function build([id, { file, up, crop, size = 1, ring, sharpen, px }]) {
   // A full size, and a half size for phones.
   const save = (buf, name) => Promise.all([[W, ""], [W / 2, "-s"]].map(([w, end]) => sharp(buf, { raw: { width: W, height: H, channels: 4 } }).resize(w).webp({ quality: 86, alphaQuality: 95 }).toFile(join(out, `${name}${end}.webp`))));
   await save(card, id);
-  const print = Buffer.from(card);
-  for (let i = 0; i < print.length; i += 4) {
-    const l = (card[i] * 0.3 + card[i + 1] * 0.59 + card[i + 2] * 0.11) / 255;
-    [[74, 178], [67, 174], [240, 255]].forEach(([a, b], k) => { print[i + k] = a + (b - a) * l * 0.62; });
-  }
-  await save(print, `${id}-raw`);
 }
 await Promise.all(Object.entries(LOGOS).map(build));
