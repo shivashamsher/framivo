@@ -393,9 +393,9 @@ h1 .cut { -webkit-text-stroke: .07em var(--stone); paint-order: stroke fill; }
 .clients-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 9svh; padding: 0 var(--pad); }
 .clients h2 { max-width: 11ch; font-size: clamp(44px, 7.6vw, 124px); } .clients-top div { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 34ch; }
 .logos { --unit: clamp(180px, 20vw, 340px); --push: 30vw; overflow-x: clip; }
-.lane { --card: var(--unit); --rise: 3svh; --from: 0px; --to: calc(var(--push) * -1); }
-.lane:nth-child(2) { --card: calc(var(--unit) * 1.22); --rise: 7svh; --from: calc(var(--push) * -1.7); --to: 0px; }
-.lane:nth-child(3) { --card: calc(var(--unit) * .84); --rise: 1svh; --to: calc(var(--push) * -.55); }
+.lane { --card: var(--unit); --from: 0px; --to: calc(var(--push) * -1); }
+.lane:nth-child(2) { --card: calc(var(--unit) * 1.22); --from: calc(var(--push) * -1.7); --to: 0px; }
+.lane:nth-child(3) { --card: calc(var(--unit) * .84); --to: calc(var(--push) * -.55); }
 .run { display: flex; width: max-content; padding-block: 1.6svh; animation: run calc(var(--n) * 8s) linear infinite; }
 .lane:nth-child(2) .run { animation-direction: reverse; animation-duration: calc(var(--n) * 6.5s); } .lane:nth-child(3) .run { animation-duration: calc(var(--n) * 10s); }
 .run img { flex: none; display: block; width: var(--card); height: auto; margin-right: clamp(8px, 1.4vw, 24px); }
@@ -403,7 +403,7 @@ h1 .cut { -webkit-text-stroke: .07em var(--stone); paint-order: stroke fill; }
 .clients[data-paused] .run, .clients:not([data-live]) .run { animation-play-state: paused; }
 /* The browser ties this to the scroll by itself, with no script on each step. */
 @supports (animation-timeline: view()) { [data-mode="motion"] .lane { animation: lane linear both; animation-timeline: view(); } }
-@keyframes lane { from { transform: translate3d(var(--from), var(--rise), 0); } to { transform: translate3d(var(--to), calc(var(--rise) * -1), 0); } }
+@keyframes lane { from { transform: translate3d(var(--from), 0, 0); } to { transform: translate3d(var(--to), 0, 0); } }
 [data-mode="still"] :is(.run [data-again], .clients button) { display: none; }
 [data-mode="still"] .logos { --unit: clamp(120px, 15vw, 240px); display: flex; flex-wrap: wrap; justify-content: center; padding: 0 var(--pad); } [data-mode="still"] :is(.lane, .run) { display: contents; } [data-mode="still"] .run img { width: var(--unit); }
 @media (max-width: 767px) { .clients { padding: 13svh 0 12svh; } .clients h2 { font-size: 13vw; } .logos { --unit: 46vw; --push: 52vw; } }
